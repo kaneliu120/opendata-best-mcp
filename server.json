@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "best.opendata/ai",
+  "title": "OpenData Best Web Intelligence",
+  "description": "114 real-time structured web data sources for AI agents, billed per delivered row.",
+  "version": "1.0.0",
+  "websiteUrl": "https://ai.opendata.best",
+  "icons": [
+    {
+      "src": "https://ai.opendata.best/icon.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://ai.opendata.best/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer odk_... API key from https://shop.opendata.best (OAuth 2.1 sign-in rolling out)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

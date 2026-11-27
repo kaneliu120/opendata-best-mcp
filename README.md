@@ -1,0 +1,216 @@
+# OpenData Best — Real-time Web Data MCP Server
+
+**Live web data for AI agents: 114 public data sources, 200+ extraction tools, billed per delivered row.**
+
+`opendata-best` is a remote MCP server (Streamable HTTP, stateless) that gives your AI assistant
+direct access to structured, real-time data collected from public web sources: e-commerce
+marketplaces, travel and hotel sites, job boards, real-estate portals, food delivery platforms,
+event ticketing, business directories, app stores and more.
+
+- **Server URL:** `https://ai.opendata.best/mcp`
+- **Free discovery endpoint:** `https://ai.opendata.best/public/mcp` (browse the catalog without an account)
+- **Sign up / top up / API keys:** [shop.opendata.best](https://shop.opendata.best)
+- **Protocol:** MCP `2025-06-18` / `2026-07-28`, Streamable HTTP, stateless (no session affinity needed)
+
+## Why opendata-best
+
+- **Real data, collected on demand.** Nothing is scraped in bulk up front: each tool call dispatches
+  a live collection job and delivers rows as they are produced.
+- **Pay per delivered row, nothing else.** Default pricing is **$0.005 per row**. Zero-row results,
+  collection failures and timeouts are **never charged**. Re-reading rows you already received is free.
+- **One row = one entity.** A row is one product, one listing, one job posting, one review — never a
+  whole inventory packed into a single record.
+- **Full catalog introspection.** The server tells your agent exactly what each source accepts:
+  every endpoint ships its input schema, example call, price and row limits through the free
+  discovery tools.
+
+## Quick start
+
+### 1. Get an API key
+
+Create an account at [shop.opendata.best](https://shop.opendata.best), top up the wallet
+(PayPal, Wise, or supported stablecoins) and generate an `odk_...` API key. New accounts include a
+small trial credit so you can evaluate the service before spending.
+
+### 2. Connect your MCP client
+
+<details open><summary><b>Claude Code</b></summary>
+
+```bash
+claude mcp add --transport http opendata-best https://ai.opendata.best/mcp \
+  --header "Authorization: Bearer odk_YOUR_KEY"
+```
+</details>
+
+<details><summary><b>Claude Desktop</b> (<code>claude_desktop_config.json</code>)</summary>
+
+Remote MCP servers are added under **Settings → Connectors → Add custom connector**:
+
+- Name: `OpenData Best`
+- Remote MCP server URL: `https://ai.opendata.best/mcp`
+
+Then add your key. If your client version does not support custom headers for connectors,
+use the per-user URL form or wait for the OAuth 2.1 sign-in flow (rolling out) which needs no key handling.
+
+For clients that support header configuration in JSON:
+
+```json
+{
+  "mcpServers": {
+    "opendata-best": {
+      "type": "http",
+      "url": "https://ai.opendata.best/mcp",
+      "headers": {
+        "Authorization": "Bearer odk_YOUR_KEY"
+      }
+    }
+  }
+}
+```
+</details>
+
+<details><summary><b>Cursor</b> (<code>~/.cursor/mcp.json</code>)</summary>
+
+```json
+{
+  "mcpServers": {
+    "opendata-best": {
+      "url": "https://ai.opendata.best/mcp",
+      "headers": {
+        "Authorization": "Bearer odk_YOUR_KEY"
+      }
+    }
+  }
+}
+```
+</details>
+
+<details><summary><b>VS Code</b> (<code>mcp.json</code> / settings)</summary>
+
+```json
+{
+  "servers": {
+    "opendata-best": {
+      "type": "http",
+      "url": "https://ai.opendata.best/mcp",
+      "headers": {
+        "Authorization": "Bearer odk_YOUR_KEY"
+      }
+    }
+  }
+}
+```
+</details>
+
+<details><summary><b>ChatGPT</b> (Developer mode connectors)</summary>
+
+In ChatGPT with developer mode enabled, add a custom MCP server with URL
+`https://ai.opendata.best/mcp`. ChatGPT connectors work best with OAuth; the OAuth 2.1
+authorization flow for opendata-best is rolling out — until then, API-key headers can be
+used in clients that support them. See `listings/chatgpt.md` in this repository for the
+current status.
+</details>
+
+### 3. Try it
+
+Ask your agent:
+
+> Use opendata-best: what data sources are available for real estate?
+
+> Search Indeed for "data engineer" jobs in Berlin, 5 rows.
+
+> Compare hotel prices in Bangkok for next weekend across two travel sources.
+
+## Tools
+
+The main endpoint exposes five generic tools that cover the whole catalog:
+
+| Tool | What it does | Billing |
+|---|---|---|
+| `search_sources` | Search the catalog of data sources by keyword and category. | Free |
+| `describe_source` | Full detail for one source: endpoints, input schemas, examples, pricing. | Free |
+| `run_extraction` | Start a collection job on one endpoint and wait for it synchronously. If the job outlasts the wait budget you get a `jobId` with `status=running`. | Per delivered row |
+| `get_job_results` | Read more rows of a running job. Re-reading rows already delivered is free. | Per newly delivered row |
+| `get_account_usage` | Wallet balance, held amount for running jobs, rows delivered in 24 h. | Free |
+
+### Specialized endpoints
+
+Beyond `/mcp`, the same service exposes concrete per-endpoint tools (e.g. `amazon_com__search`,
+`indeed_com__search`) so clients that prefer static tool sets can pin exactly what they need:
+
+| Endpoint | Content |
+|---|---|
+| `POST /pack/{vertical}/mcp` | Concrete tools of one vertical (`ecommerce`, `travel`, `jobs`, `food`, `events`, `business`, `data`, `social`, ...) — `GET /packs` lists them |
+| `POST /s/{site}/mcp` | Concrete tools of a single source, e.g. `/s/google-maps-scraper/mcp` |
+| `POST /public/mcp` | The 5 generic tools, restricted to public-compliance sources — for evaluation |
+
+A separate pay-per-call surface without accounts exists for crypto-native agent ecosystems;
+see `listings/circle-agent-marketplace.md` and `listings/coinbase-bazaar.md`. It is not part of
+the assistant-facing server described above.
+
+## Data coverage
+
+114 sources grouped by vertical. `GET https://ai.opendata.best/packs` returns the live list;
+`search_sources` queries it by keyword.
+
+| Vertical | Sources (examples) | Count |
+|---|---|---|
+| eCommerce | Amazon, eBay, Walmart, Etsy, Alibaba 1688, Allegro, Shopee, Lazada, Mercado Libre, Temu, Target, Costco, Coupang, Rakuten, SHEIN, DHgate, Faire, Global Sources, Mercari, Monotaro, OLX, Watsons, asos, cdiscount | 24 |
+| Travel | Agoda, Airbnb, Booking.com, Expedia, Trip.com, Tripadvisor, Skyscanner, Traveloka, Travelstart, Despegar | 10 |
+| Jobs | Indeed, Glassdoor, Seek, Upwork, Freelancer, Bayt | 6 |
+| Real estate & data portals | Zillow, Realtor.com, Rightmove, Zoopla, Immobilienscout24, Idealista, Immobiliare, Fotocasa-class regional portals (31 total incl. app stores & public data) | 31 |
+| Food delivery | DoorDash, Uber Eats, Deliveroo, foodpanda, foodora, Grab, iFood, PedidosYa, Rappi, Talabat, Wolt, Instacart | 12 |
+| Events & tickets | Ticketmaster, SeatGeek, StubHub, Eventbrite, Eventim, AXS | 6 |
+| Business & services | Yelp, ThomasNet, Kompass, Europages, IndiaMART, Fiverr, TaskRabbit, Thumbtack-class local services, Xometry, iPros | 15 |
+| Social & media | Reddit, Telegram public channels, Nextdoor, Hacker News | 4 |
+| Other | Google Maps, IMDb, Hugging Face, GitHub, Douban, Polymarket, US permits & licenses | 7 |
+
+Row pricing default: **5000 micro-USD per row ($0.005)**. Every source carries its own
+`maxRows` per call (typically 10–20 rows); larger collections are paginated through
+`get_job_results`.
+
+## Authentication
+
+| Method | Header | Status |
+|---|---|---|
+| API key | `Authorization: Bearer odk_...` | Live |
+| API key (alt) | `x-api-key: odk_...` | Live |
+| OAuth 2.1 | authorization-code + PKCE flow | Rolling out — non-`odk_` bearer tokens already receive a standards-based OAuth challenge |
+
+Discovery methods (`initialize`, `tools/list`, `server/discover`, `ping`) are free and need no
+credentials, so clients can always inspect the catalog before a user connects an account.
+
+## Billing in detail
+
+- Rows are priced per source in micro-USD; the default is $0.005/row.
+- On dispatch the service reserves `rows × unit price` from your wallet; the capture is a
+  cumulative high-water mark of rows actually delivered; the unused hold is released when the
+  job finishes.
+- **Never charged:** zero-row results, collection failures, upstream timeouts, re-reading rows
+  already delivered.
+- Marketplace gateway users (AWS Marketplace, other aggregators) are metered by their platform
+  instead; the wallet is not involved.
+- Hard safety limits: ≤3 concurrent jobs per account, ≤2,000 delivered+reserved rows per 24 h
+  per account across all sources.
+
+## Privacy, terms, acceptable use
+
+- Privacy: [shop.opendata.best/pages/privacy](https://shop.opendata.best/pages/privacy) — draft in `docs/privacy.md`
+- Terms: [shop.opendata.best/pages/terms](https://shop.opendata.best/pages/terms) — draft in `docs/terms.md`
+- Acceptable use: [shop.opendata.best/pages/acceptable-use](https://shop.opendata.best/pages/acceptable-use)
+
+Data is collected from publicly accessible pages in compliance with applicable law, robots.txt
+directives and source terms. The service does not bypass logins, CAPTCHAs or paywalls, and
+declines harassment, spam, doxxing, re-identification or resale of raw tables.
+
+## Support
+
+- Email: **kane@opendata.best**
+- Contact page: [shop.opendata.best/pages/contact](https://shop.opendata.best/pages/contact)
+- Status/health: `GET https://ai.opendata.best/healthz`
+
+## License
+
+This repository (documentation, listing materials, `server.json`) is MIT-licensed — see
+`LICENSE`. The opendata-best service itself is a commercial hosted service; use of the service
+is governed by the terms linked above, not by the MIT license of this documentation repository.
