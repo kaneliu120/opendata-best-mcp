@@ -129,7 +129,8 @@ Ask your agent:
 
 ## Tools
 
-The main endpoint exposes five generic tools that cover the whole catalog:
+The main endpoint `https://ai.opendata.best/mcp` exposes five generic tools that cover the
+whole catalog (sign-in required — for keyless browsing use `/public/mcp`):
 
 | Tool | What it does | Billing |
 |---|---|---|
@@ -148,7 +149,7 @@ Beyond `/mcp`, the same service exposes concrete per-endpoint tools (e.g. `amazo
 |---|---|
 | `POST /pack/{vertical}/mcp` | Concrete tools of one vertical (`ecommerce`, `travel`, `jobs`, `food`, `events`, `business`, `data`, `social`, ...) — `GET /packs` lists them |
 | `POST /s/{site}/mcp` | Concrete tools of a single source, e.g. `/s/google-maps-scraper/mcp` |
-| `POST /public/mcp` | The 5 generic tools, restricted to public-compliance sources — for evaluation |
+| `POST /public/mcp` | The 5 generic tools, restricted to public-compliance sources — **free, no account needed** (catalog evaluation entry) |
 
 A separate pay-per-call surface without accounts exists for crypto-native agent ecosystems;
 see `listings/circle-agent-marketplace.md` and `listings/coinbase-bazaar.md`. It is not part of
@@ -183,8 +184,12 @@ Row pricing default: **5000 micro-USD per row ($0.005)**. Every source carries i
 | API key | `Authorization: Bearer odk_...` | Live |
 | API key (alt) | `x-api-key: odk_...` | Live |
 
-Discovery methods (`initialize`, `tools/list`, `server/discover`, `ping`) are free and need no
-credentials, so clients can always inspect the catalog before a user connects an account.
+`/mcp` is a protected resource: every method — including `initialize` and `tools/list` —
+requires sign-in (OAuth) or an API key, and unauthenticated requests are answered with
+HTTP 401 + `WWW-Authenticate` so OAuth-capable clients start the sign-in flow automatically.
+To browse the catalog without an account use the free discovery endpoint
+`https://ai.opendata.best/public/mcp` instead (`initialize`, `tools/list`, `server/discover`,
+`ping` and the read-only catalog tools `search_sources` / `describe_source` stay open there).
 
 ## Billing in detail
 
