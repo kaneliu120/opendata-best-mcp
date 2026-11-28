@@ -5,6 +5,10 @@
   "description": "114 real-time structured web data sources for AI agents, billed per delivered row.",
   "version": "1.0.0",
   "websiteUrl": "https://ai.opendata.best",
+  "repository": {
+    "url": "https://github.com/kaneliu120/opendata-best-mcp",
+    "source": "github"
+  },
   "icons": [
     {
       "src": "https://ai.opendata.best/icon.png",
@@ -19,8 +23,8 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer odk_... API key from https://shop.opendata.best (OAuth 2.1 sign-in rolling out)",
-          "isRequired": true,
+          "description": "Optional. Either an odk_... API key from https://shop.opendata.best (Bearer odk_...), or an OAuth 2.1 access token issued by the shop's authorization server — MCP clients with OAuth support (Claude, ChatGPT-style connectors) can simply add the URL and sign in. Discovery methods (initialize, tools/list) answer without any credentials.",
+          "isRequired": false,
           "isSecret": true
         }
       ]

@@ -23,13 +23,13 @@
 
 | 条件 | 状态 | 说明 |
 |---|---|---|
-| 官方 Registry active+isLatest | ✅ 已有 x402 条目 / ⚠️ AI 条目未发 | 现有条目是 x402 面（`best.opendata.x402/web-intelligence`，指向 x402.opendata.best）。本次要决定：再发一条 `best.opendata/ai`（钱包计费面，server.json 已备好），还是只推 x402 条目 |
-| 公开 GitHub 壳仓 | ❌ **阻塞项** | 本仓库（opendata-best-mcp）目前是本地仓，**需要 Kane 拍板后建成公开仓**（github.com/kaneliu120/opendata-best-mcp 或 org 下）。观察其他成功案例：hosted 服务的仓只需 README + server.json + LICENSE（CheckLeakedCC、insightjet 模式） |
+| 官方 Registry active+isLatest | ✅ 已有 x402 条目 / ✅ AI 条目本轮发布 | 现有条目是 x402 面（`best.opendata.x402/web-intelligence`）。本轮（2026-11-28）发布 `best.opendata.ai/web-intelligence`（ai.opendata.best 钱包+OAuth 面，命名空间用 HTTP 验证，复用同一把 ed25519 密钥） |
+| 公开 GitHub 壳仓 | ✅ 已公开（2026-11-28） | github.com/kaneliu120/opendata-best-mcp（Kane 已批准提交） |
 | LICENSE（非 GPL） | ✅ 已备 | MIT（本仓） |
-| PNG 图标 | ✅ 已备 / ⚠️ 未上线 | assets/icon-512.png 已生成；`ai.opendata.best/icon.png` 路由代码已在 channel-edge `docs/ai-listing` 分支，**未部署** |
+| PNG 图标 | ✅ 已上线 | `https://ai.opendata.best/icon.png` 200 image/png（2026-11-28，channel-edge main 7ef7270 部署后） |
 | 描述 ≤100 字符 | ✅ | "114 real-time structured web data sources for AI agents, billed per delivered row."（88 字符） |
 | server.json 符合 2025-12-11 schema | ✅ 已备 | 见本仓 server.json |
-| 域名验证（best.opendata 命名空间） | ✅ 已验证 | Kane 2026-11-26 已用 DNS/HTTP 验证发布过 x402 条目，同一命名空间可直接复用（私钥在 Kane 手上） |
+| 域名验证 | ✅ HTTP 验证已在 ai.opendata.best 上线 | `https://ai.opendata.best/.well-known/mcp-registry-auth` 200（2026-11-28，与 x402 同一把 ed25519 密钥，签名私钥留在部署服务器上不出机）——命名空间 `best.opendata.ai/*` 可直接发布；`best.opendata/*`（apex）需另加 DNS TXT 或 apex HTTP |
 
 ## 需要 Kane 决策的关键点
 
@@ -37,7 +37,7 @@
 
 - 方案 A（推荐）：GitHub 目录先只推 **x402 条目**（已在 Registry，零额外动作），因为 github.com/mcp 受众偏开发者，x402 无需注册即可用，转化阻力最小；但 FAF 先例说明审核慢，内容话术仍是人工挑。
 - 方案 B：发 `best.opendata/ai` 第二条目（钱包面，server.json 已备好），GitHub 目录同时申请两个。
-- 注意：`/mcp` 主端点目前需要 `odk_` key；vs 多数被接收的远程服务器是 OAuth 或无认证。审核员在 github.com/mcp 一键安装后没有 key 会卡在 authentication_required——但 discovery 方法免费可列工具，且 derive/checkleaked 等 API-key-only 服务已被接收，非硬阻塞。**建议等 OAuth 2.1 上线后再主推 /mcp 条目**（与 Claude/Google 同一批）。
+- ~~注意：`/mcp` 主端点目前需要 `odk_` key~~ **已过时：OAuth 2.1 已于 2026-11-28 上线**，一键安装后走浏览器登录授权即可，无需处理 key；discovery 方法免费可列工具。
 
 ## 表单文案（评论草稿，Kane 过目后自己发）
 
@@ -78,8 +78,8 @@ Verification:
 
 ## Kane 需要亲自做的步骤
 
-1. 拍板单条目还是双条目
-2. 把本仓建成公开 GitHub 仓（或指定另一个仓）
-3. 若用 icons 字段：部署 channel-edge `docs/ai-listing` 分支让 /icon.png 上线（或把图标放公开仓 raw URL，改 server.json icons.src）
-4. 若发第二条目：跑 `mcp-publisher login dns` + `mcp-publisher publish`（私钥在 Kane 手上）
-5. 用自己的 GitHub 账号在 discussion #1257 发评论
+1. ~~拍板单条目还是双条目~~ ✅ Kane 2026-11-28 批准提交（AI 条目已发 `best.opendata.ai/web-intelligence`）
+2. ~~把本仓建成公开 GitHub 仓~~ ✅ 已公开
+3. ~~若用 icons 字段：部署 icon~~ ✅ 已上线
+4. ~~发布第二条目~~ ✅ mcp-publisher login http（--domain ai.opendata.best）+ publish 已完成
+5. 用自己的 GitHub 账号在 discussion #1257 发评论（**这是 github.com/mcp 目录的人工 onboarding，Kane 亲自发**）

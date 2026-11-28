@@ -1,6 +1,6 @@
 # Listing: Claude Connectors Directory（预备稿，等 OAuth 2.1）
 
-> 状态：**预备稿；阻塞在 OAuth 2.1 上线**（另一子任务在开发）
+> 状态：**可提交准备就绪——OAuth 2.1 已上线（2026-11-28）、隐私/条款 AI 段落已发布（2026-11-28）**；剩测试账号与 Kane 付费 Claude 账号
 > 核实日期：2026-11-28
 > 来源：调研报告 2026-11-27（https://claude.ai/directory/manage 10 步流程；Anthropic policy 明文禁止加密软件）
 
@@ -24,9 +24,9 @@ https://claude.ai/directory/manage — 10 步提交向导（需付费 Claude 计
 
 | 条件 | 状态 | 说明 |
 |---|---|---|
-| OAuth 2.0/2.1 | ❌ **阻塞项** | authorization server 在开发（mem0 2026-11-27 交接：OAuth 2.1 授权服务器是下一轮任务）；非 odk Bearer 已返回 OAuth challenge 但 `/.well-known/oauth-protected-resource` 未实现 |
+| OAuth 2.0/2.1 | ✅ **已上线（2026-11-28）** | shop 是 OAuth 2.1 授权服务器（DCR、PKCE S256、scope ai:extract/ai:read）；`https://ai.opendata.best/.well-known/oauth-protected-resource` 200 |
 | HTTPS 远程服务器 | ✅ | https://ai.opendata.best/mcp |
-| 隐私政策 URL | ⚠️ | shop pages/privacy 在线，但 AI 渠道段落未发布（docs/privacy.md 有 [NEW] 标记草稿） |
+| 隐私政策 URL | ✅ | shop pages/privacy 已含 AI 渠道段落（2026-11-28 发布，shop main 6a6f397e） |
 | 付费 Claude 计划（提交账号） | 待 Kane 确认 | 需要 Kane 的 Claude 账号是付费计划 |
 | 测试账号 | 🔶 方案已备 | 见本仓 SUBMISSION-CHECKLIST 测试账号章节：审核专用 odk key + 少量余额 |
 | Verified 认证 | 后续 | Community 自动扫描上架后即可用；Verified 需人工复核（观察约 33 天） |
@@ -64,7 +64,7 @@ https://claude.ai/directory/manage — 10 步提交向导（需付费 Claude 计
 
 ## Kane 需要亲自做的步骤
 
-1. 等 OAuth 2.1 上线并验收
-2. 发布 shop 隐私/条款的 AI 渠道段落（docs/privacy.md、docs/terms.md 的 [NEW] 部分）
-3. 创建审核专用 key
+1. ~~等 OAuth 2.1 上线并验收~~ ✅ 2026-11-28 已上线
+2. ~~发布 shop 隐私/条款的 AI 渠道段落~~ ✅ 2026-11-28 已发布
+3. 用审核专用 key（已创建，见 SUBMISSION-CHECKLIST 测试账号章节；OAuth 用户可直接登录）
 4. 用付费 Claude 账号走 claude.ai/directory/manage 提交

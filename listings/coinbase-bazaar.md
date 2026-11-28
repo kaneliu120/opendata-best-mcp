@@ -12,20 +12,18 @@ x402.opendata.best 已被 Bazaar 自动收录（调研报告确认）。curated 
 
 | 要求 | 状态 | 说明 |
 |---|---|---|
-| 主网实付（非测试网） | ⚠️ **待确认** | 实测 `/x402/mcp` accepts 网络是 `eip155:84532`（Base **Sepolia 测试网**），USDC 合约 `0x036CbD53842c5426634e7929541eC2318f3dCF7e` 也是 Sepolia 测试币。若生产确实在测试网，curated 无望且会影响所有 x402 平台——**这是最高优先核实项**。注意：也可能是多网络并存（mem0 记录过多链 builder 代码分支 feat/x402-multichain-builder-code），需查生产 x402 渠道配置 |
+| 主网实付（非测试网） | ✅ **已核实主网（2026-11-28）** | 生产 `/data/channel-edge-x402/.env` `EDGE_X402_NETWORK=eip155:8453`（Base 主网）；mem0 项目状态记录 98/99 站主网实付结算闭环、收款地址实收 0.313 USDC |
 | 30 天可用性 ≥99% | ✅（推断） | 服务持续在线；`tools/x402 Bazaar keep-alive payer and twice-monthly timer`（commit 7c6b1c6）说明已有保活机制 |
 | 完整 input schema + 描述 | ✅ | 实测每个工具的 inputSchema 完整（见 /x402/mcp tools/list，200 工具） |
-| 图标 resource.iconUrl（**PNG，不支持 SVG**） | ⚠️ 代码就绪未部署 | channel-edge `docs/ai-listing` 分支已加 `/icon.png` 路由 + 静态文件，**未合并未部署**；且需要确认 bazaar discovery extension 输出里 iconUrl 是否引用了它 |
+| 图标 resource.iconUrl（**PNG，不支持 SVG**） | ✅ ai 渠道已上线 / ⚠️ x402 渠道未上线 | `https://ai.opendata.best/icon.png` 200 image/png（2026-11-28）；`https://x402.opendata.best/icon.png` 仍 404——icon 路由代码在 main（provider in ai,x402 都有），**x402 渠道容器需重建到 main 7ef7270** |
 | 描述 ≤500 字符（防注入筛查） | ✅（推断） | 实测工具描述约 200–300 字符 |
 | 30 天内要有结算，否则移出索引 | ✅（机制已在） | keep-alive payer 双月定时器就是为此建的 |
 
 ## 需要核实/修复的项（按优先级）
 
-1. **主网 vs 测试网**：查 channel-edge 生产 x402 配置（secrets 在 ns515786 `/data/channel-edge*/secrets/`，不在本仓）。
-   - 若已支持主网但默认返回 Sepolia：修 priority/ordering
-   - 若只有 Sepolia：排期切主网（这是 Circle/Coinbase/x402scan 共同的硬门槛）
-2. **iconUrl 接线**：查 `app/x402_payment.py` 的 `declare_discovery_extension` / `OutputConfig` 是否输出 iconUrl；没有则在部署 `/icon.png` 后补上
-3. 部署 `docs/ai-listing` 分支（走正常流程：ns515786 测试 → 合 main → 部署）
+1. ~~**主网 vs 测试网**~~ ✅ 已核实主网 eip155:8453（2026-11-28）
+2. **iconUrl 接线**：查 `app/x402_payment.py` 的 `declare_discovery_extension` / `OutputConfig` 是否输出 iconUrl；没有则补上
+3. **x402 渠道重建部署到 main 7ef7270**（当前镜像 3973254；icon 路由已在代码里，重建即上线 x402.opendata.best/icon.png）
 
 ## iconUrl 目标状态
 
@@ -34,11 +32,11 @@ x402.opendata.best 已被 Bazaar 自动收录（调研报告确认）。curated 
 ## 风险提示
 
 - Bazaar 描述防注入筛查：工具描述全英文、无指令性措辞 ✅
-- 30 天无结算会被移出索引——keep-alive payer 已兜底，注意它真的在跑（ns515786 systemd timer）
+- 30 天无结算会被移出索引——keep-alive payer 已兜底，注意它真的在跑（systemd timer）
 - curated 是人工审核，时间不可控；收益是 agentic.market 精选流量
 
 ## Kane 需要亲自做的步骤
 
-1. 拍板/确认主网切换（或确认现状已主网）
-2. 批准合并部署 `docs/ai-listing`（icon 路由）
+1. ~~拍板/确认主网切换~~ ✅ 已是主网
+2. 批准 x402 渠道重建部署（icon 路由随 main 上线）
 3. 无表单要填——curated 是自动+人工的，不需要提交动作

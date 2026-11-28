@@ -27,10 +27,10 @@ https://developers.openai.com （app submission；需 verified 组织）
 | 条件 | 状态 | 说明 |
 |---|---|---|
 | verified 组织 | ❌ 待 Kane | OpenAI 组织验证，Kane 亲自做 |
-| OAuth | ❌ 阻塞项 | 同 Claude，等 OAuth 2.1 |
+| OAuth | ✅ 已上线 2026-11-28 | shop 授权服务器 + RFC 9728 resource metadata |
 | 测试账号（硬要求，长期有效，带真实样本） | 🔶 方案已备 | 审核专用 key + 余额 + 文档化示例调用 |
 | 演示视频（硬要求） | ❌ 未做 | 需录一段 ChatGPT 连接 MCP 后跑采集的视频（≤几分钟） |
-| 隐私政策 | ⚠️ 同 Claude | 等 AI 渠道段落发布 |
+| 隐私政策 | ✅ AI 段落已发布 2026-11-28 | |
 
 ## 表单文案草稿（若不提交则存档备用）
 

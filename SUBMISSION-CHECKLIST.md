@@ -1,6 +1,6 @@
 # SUBMISSION-CHECKLIST — opendata-best MCP 平台上架总表
 
-> 准备日期：2026-11-28。**所有平台一律未提交**——每项都需 Kane 过目拍板后亲自执行或批准执行。
+> 准备日期：2026-11-28；**2026-11-28 更新：Kane 已批准提交**。官方 MCP Registry 条目 `best.opendata.ai/web-intelligence` 已发布（active+isLatest），公开壳仓已建，shop 隐私/条款 AI 段落已上线，OAuth 2.1 已上线。**网页表单平台一律未提交**——每项需 Kane 账号亲自执行。
 > 详细单平台材料在 `listings/<platform>.md`。
 
 ## 总表
@@ -9,39 +9,36 @@
 |---|---|---|---|
 | API.market MCP 确认 | 🟢 可执行（后台确认，非提交） | 无 | **1**（15 分钟） |
 | RapidAPI MCP 确认 | 🟢 可执行（后台确认，非提交） | 无 | **2**（15 分钟） |
-| Coinbase Bazaar curated | 🟡 维护：补图标+确认主网 | ① `/icon.png` 未部署（分支 docs/ai-listing 已就绪）② **x402 主网/测试网待确认** | **3**（本周） |
-| Circle Agent Marketplace | 🟢 材料齐，可提交 | 同上：主网确认 + 402 形态实测 | **4**（本周，intake form 1 小时） |
-| GitHub MCP Registry | 🟡 材料齐，待决策+壳仓公开 | ① 单/双条目决策 ② 本仓建公开仓 ③ 若发 ai 条目需 mcp-publisher 发布 | **5**（下周） |
+| Coinbase Bazaar curated | 🟡 维护：补 x402 图标 | ① 主网 ✅ 已核实 eip155:8453 ② `x402.opendata.best/icon.png` 仍 404——x402 渠道容器需重建到 main 7ef7270 | **3**（本周） |
+| Circle Agent Marketplace | 🟢 材料齐，可提交 | 主网 ✅ 已核实；剩 402 形态实测 | **4**（本周，intake form 1 小时） |
+| 官方 MCP Registry | ✅ **已发布** | `best.opendata.ai/web-intelligence` active+isLatest（2026-11-28，命名空间 best.opendata.ai HTTP 验证） | 完成 |
 | AWS Marketplace Agentic Commerce | 🟠 需工程改造 | ① AWS seller 注册（税务+银行）② quote 签名 + payment token 验证（seller SDK 可加速） | **6**（工程排期后） |
-| Claude Connectors Directory | 🔴 等 OAuth 2.1 | OAuth + 隐私/条款 AI 段落发布 + 付费 Claude 账号 | OAuth 后第一批 |
-| ChatGPT Apps Directory | 🔴 等 Kane 拍板 + OAuth | **政策风险最高**（非官方连接器/未授权抓取条款几乎正面命中）+ 演示视频 + 组织验证 | 单独决策 |
-| Google Connected Apps | 🔴 等 OAuth 2.1 | OAuth（硬要求）+ Search Console 域名验证 | OAuth 后第一批 |
+| Claude Connectors Directory | 🟢 前置已清 | OAuth ✅、隐私/条款 ✅（2026-11-28）；需付费 Claude 账号 + 测试 key | **下一批** |
+| ChatGPT Apps Directory | 🟠 等 Kane 拍板 | OAuth/隐私 ✅；**政策风险最高**未变 + 演示视频 + 组织验证；本轮不提交 | 单独决策 |
+| Google Connected Apps | 🟢 前置已清 | OAuth ✅（2026-11-28）；需 Search Console 域名验证 | **下一批** |
 | Microsoft Copilot | ⚪ 建议观望 | 企业验证 + 非 PKCE OAuth 适配，ROI 最低 | P2 暂缓 |
 
 ## 跨平台共同阻塞项（解决一个解锁一片）
 
-### 1. OAuth 2.1 上线（最高优先，阻塞 Claude/Google/ChatGPT）
-- 现状：授权服务器开发中；`/mcp` 对非 odk Bearer 已返回 OAuth challenge，但 `/.well-known/oauth-protected-resource` 未实现
-- 解锁后第一批提交：Claude Directory、Google Connected Apps
+### 1. ~~OAuth 2.1 上线~~ ✅ 已完成（2026-11-28）
+- shop 是 OAuth 2.1 授权服务器（DCR、PKCE S256、scope ai:extract/ai:read）
+- `https://ai.opendata.best/.well-known/oauth-protected-resource` 200
 
-### 2. x402 主网确认（阻塞 Circle/Coinbase/x402 生态的含金量）
-- 实测 `/x402/mcp` accepts 网络为 `eip155:84532`（Base **Sepolia 测试网**）
-- Circle/Coinbase curated 都要求主网实付；测试网会大幅降低审核通过率
-- 需查生产配置（ns515786 `/data/channel-edge*/secrets/`，本仓无），必要时排期切主网
+### 2. ~~x402 主网确认~~ ✅ 已核实（2026-11-28）
+- 生产 `EDGE_X402_NETWORK=eip155:8453`（Base 主网）；mem0 记录 98/99 站主网实付结算闭环、实收 0.313 USDC
 
-### 3. `/icon.png` 部署（阻塞 Coinbase curated + 各平台表单图标 URL）
-- channel-edge `docs/ai-listing` 分支已加路由+静态文件，SHA `1fe47f3`，已 push origin，**未合 main、未部署**
-- 走标准流程：ns515786 测试 → 合 main → 部署 ai+x402 两个 provider
+### 3. `/icon.png` 部署
+- ✅ `https://ai.opendata.best/icon.png` 已上线（2026-11-28，channel-edge main 7ef7270）
+- ⚠️ `https://x402.opendata.best/icon.png` 仍 404——x402 渠道容器需重建到 main 7ef7270（代码已在 main）
 
-### 4. 隐私/条款 AI 渠道段落发布（阻塞 Claude/ChatGPT/Google/AWS）
-- 草稿：`docs/privacy.md`、`docs/terms.md`（[NEW — needs publishing] 标记的段落）
-- 发布位置：opendata-shop `apps/web/app/i18n/static-docs.json` 的 privacy/terms 文档 + 18 语言至少英文
-- 必须覆盖：钱包按行计费、试用额度不可退、API key 管理、24 小时行保留
+### 4. ~~隐私/条款 AI 渠道段落发布~~ ✅ 已发布（2026-11-28）
+- shop main 6a6f397e：`apps/web/app/i18n/static-docs.json` privacy/terms 各加 4 个 AI 段落（英文全文，17 语言镜像结构占位句待翻译流程）
+- 已核实与实现一致：按行计费、零行/失败不收费、赠送 1 美元不可退不可转、退款上限为未消费充值额度、24 小时行保留、key 哈希存储、OAuth 令牌
+- 公网验证：https://shop.opendata.best/pages/privacy 与 /pages/terms 可见全部新段落
 
-### 5. 公开壳仓（阻塞 GitHub Registry + 后续 awesome 列表/Docker Catalog）
-- 本仓（opendata-best-mcp）目前本地仓无 remote
-- Kane 拍板后建公开仓 github.com/kaneliu120/opendata-best-mcp（或 org），push
-- 公开前检查：仓内无私钥/无内部主机名/无红线站描述 ✅（本仓材料已遵守）
+### 5. ~~公开壳仓~~ ✅ 已公开（2026-11-28）
+- github.com/kaneliu120/opendata-best-mcp，description+homepage+topics 已设置
+- 公开前红线 grep 自查已过
 
 ## 测试账号方案（审核员用，**未创建任何 key**）
 

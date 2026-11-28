@@ -1,15 +1,12 @@
-# OpenData Best — Terms of Service (draft for the AI channel)
+# OpenData Best — Terms of Service (working copy for the AI channel)
 
-> **Status of this document**: DRAFT prepared 2026-11-28 for marketplace submissions.
-> The canonical published version lives at
-> [shop.opendata.best/pages/terms](https://shop.opendata.best/pages/terms) with the
-> acceptable-use policy at
+> **Status of this document**: the canonical published version lives at
+> [shop.opendata.best/pages/terms](https://shop.opendata.best/pages/terms) —
+> **published 2026-11-28, including the AI-channel sections** (per-row pricing, wallet
+> billing, top-ups/trial credit/refunds, accounts and keys). This file is the working
+> copy behind those sections; where wording differs, the published page prevails.
+> The acceptable-use policy is at
 > [shop.opendata.best/pages/acceptable-use](https://shop.opendata.best/pages/acceptable-use).
->
-> **Gap analysis** — sections marked `[NEW — needs publishing]` are required for the AI
-> channel (wallet billing, per-row pricing, trial credit) and do not yet exist in the
-> shop's published terms, which currently describe fixed-price collection *orders*.
-> They must be added before marketplace reviewers compare the terms URL with the service.
 
 ## How records are counted
 

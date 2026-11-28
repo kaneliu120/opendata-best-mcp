@@ -37,18 +37,18 @@ curl -s -o /dev/null -w '%{http_code}' -X POST https://x402.opendata.best/x402/s
 - **Short description**（草稿）:
   > Real-time structured web data APIs: 99 public sources / 172 endpoints (ecommerce, travel, jobs, real estate, food delivery, events ticketing) payable per delivered row in USDC on Base via x402 v2 (upto Permit2 + exact EIP-3009). One row = one entity; zero rows, failures and timeouts are never charged. MCP tools also available at POST /x402/mcp (200 tools). OpenAPI: https://x402.opendata.best/openapi.json
 - **Category**（若有）: Data / Web intelligence / AI tooling
-- **Network**（若有）: Base（主网 eip155:8453；当前 accepts 里同时出现 eip155:84532 Sepolia——**提交前需要确认主网生产配置**，见风险）
+- **Network**（若有）: Base（主网 eip155:8453 ✅ 2026-11-28 已核实）
 
 ## 风险提示
 
-1. **测试网 vs 主网**：实测 `/x402/mcp` 的 accepts 返回 `eip155:84532`（Base Sepolia 测试网）+ Sepolia USDC 合约地址。Coinbase Bazaar curated 要求主网实付，Circle 面向生产 agent 同样。**提交前必须确认生产是否已切主网，或 intake 里说明网络**。这是本批材料里最需要先核实的技术点。
+1. ~~**测试网 vs 主网**~~ ✅ **已核实主网（2026-11-28）**：生产 `EDGE_X402_NETWORK=eip155:8453`（Base 主网），mem0 记录 98/99 站主网实付结算闭环。材料准备时的 Sepolia 实测是部署前旧配置，已不是现状。
 2. 制裁筛查针对收款钱包：确认该钱包历史干净。
-3. 持续健康检查：服务若下线会被摘出目录——目前单点部署在 ns515786，注意维护窗口。
+3. 持续健康检查：服务若下线会被摘出目录——目前为单点部署，注意维护窗口。
 4. Circle 目录是 compliance-first curated：描述里不要出现红线站（bet365/facebook/linkedin/tiktok/youtube scraper 系）——openapi.json 里本来就没有这些站 ✅（红线站不在 x402 面）。
 
 ## Kane 需要亲自做的步骤
 
-1. 确认/拍板 x402 生产网络（主网 Base eip155:8453 是否已切）
+1. ~~确认/拍板 x402 生产网络~~ ✅ 主网已核实
 2. 实测一次未付费 POST 确认 HTTP 402 形态（0 行不收费，无成本）
 3. 用 Google 账号填 intake form
 4. （可选但推荐）确认 `.well-known/x402` 里的 ownershipProofs 已配置，加速人工审核

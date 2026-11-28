@@ -1,15 +1,10 @@
-# OpenData Best — Privacy Policy (draft for the AI channel)
+# OpenData Best — Privacy Policy (working copy for the AI channel)
 
-> **Status of this document**: DRAFT prepared 2026-11-28 for marketplace submissions
-> (Claude connector directory, ChatGPT app directory, AWS Marketplace, GitHub MCP Registry).
-> The canonical published version lives at
-> [shop.opendata.best/pages/privacy](https://shop.opendata.best/pages/privacy).
->
-> **Gap analysis vs. the live shop page** — the sections marked `[NEW — needs publishing]`
-> do not yet exist in the shop's published privacy text (source:
-> `apps/web/app/i18n/static-docs.json` in the opendata-shop repository) and must be added
-> there before submitting to platforms that check the privacy URL against the service
-> described. Everything unmarked is already covered by the published text.
+> **Status of this document**: the canonical published version lives at
+> [shop.opendata.best/pages/privacy](https://shop.opendata.best/pages/privacy) —
+> **published 2026-11-28, including the AI-channel sections** (English in all locales;
+> full translations follow the shop's translation pipeline). This file is the working
+> copy behind those sections; where wording differs, the published page prevails.
 
 Service name: OpenData Best MCP / AI data channel (`ai.opendata.best`).
 Store name: OpenData Shop. Service and privacy enquiries: **kane@opendata.best**.

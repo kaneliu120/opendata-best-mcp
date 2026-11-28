@@ -26,11 +26,15 @@ event ticketing, business directories, app stores and more.
 
 ## Quick start
 
-### 1. Get an API key
+### 1. Get an API key (or skip this with OAuth)
 
 Create an account at [shop.opendata.best](https://shop.opendata.best), top up the wallet
 (PayPal, Wise, or supported stablecoins) and generate an `odk_...` API key. New accounts include a
-small trial credit so you can evaluate the service before spending.
+small trial credit (currently US$1) so you can evaluate the service before spending.
+
+**OAuth clients need no key at all:** MCP clients with OAuth 2.1 support (Claude connectors,
+ChatGPT developer-mode connectors) sign you in through the shop's authorization server on
+first use — just add the server URL.
 
 ### 2. Connect your MCP client
 
@@ -49,10 +53,12 @@ Remote MCP servers are added under **Settings → Connectors → Add custom conn
 - Name: `OpenData Best`
 - Remote MCP server URL: `https://ai.opendata.best/mcp`
 
-Then add your key. If your client version does not support custom headers for connectors,
-use the per-user URL form or wait for the OAuth 2.1 sign-in flow (rolling out) which needs no key handling.
+Claude Desktop signs you in with **OAuth 2.1** automatically: the first time you use the
+connector a browser window opens to shop.opendata.best, you log in (or create the account)
+and approve access — no API key handling at all. The same applies to Claude.ai connectors
+and other MCP clients with OAuth support.
 
-For clients that support header configuration in JSON:
+For clients that support header configuration in JSON (or if you prefer an API key):
 
 ```json
 {
@@ -105,10 +111,9 @@ For clients that support header configuration in JSON:
 <details><summary><b>ChatGPT</b> (Developer mode connectors)</summary>
 
 In ChatGPT with developer mode enabled, add a custom MCP server with URL
-`https://ai.opendata.best/mcp`. ChatGPT connectors work best with OAuth; the OAuth 2.1
-authorization flow for opendata-best is rolling out — until then, API-key headers can be
-used in clients that support them. See `listings/chatgpt.md` in this repository for the
-current status.
+`https://ai.opendata.best/mcp`. ChatGPT connectors use OAuth: the first tool use opens
+the shop.opendata.best sign-in and consent screen and no key handling is needed.
+See `listings/chatgpt.md` in this repository for the directory-listing status.
 </details>
 
 ### 3. Try it
@@ -173,9 +178,9 @@ Row pricing default: **5000 micro-USD per row ($0.005)**. Every source carries i
 
 | Method | Header | Status |
 |---|---|---|
+| OAuth 2.1 | authorization-code + PKCE flow (S256), dynamic client registration, scopes `ai:extract` / `ai:read` | **Live** — authorization server at [shop.opendata.best](https://shop.opendata.best), discovered through `/.well-known/oauth-protected-resource` |
 | API key | `Authorization: Bearer odk_...` | Live |
 | API key (alt) | `x-api-key: odk_...` | Live |
-| OAuth 2.1 | authorization-code + PKCE flow | Rolling out — non-`odk_` bearer tokens already receive a standards-based OAuth challenge |
 
 Discovery methods (`initialize`, `tools/list`, `server/discover`, `ping`) are free and need no
 credentials, so clients can always inspect the catalog before a user connects an account.
@@ -195,8 +200,8 @@ credentials, so clients can always inspect the catalog before a user connects an
 
 ## Privacy, terms, acceptable use
 
-- Privacy: [shop.opendata.best/pages/privacy](https://shop.opendata.best/pages/privacy) — draft in `docs/privacy.md`
-- Terms: [shop.opendata.best/pages/terms](https://shop.opendata.best/pages/terms) — draft in `docs/terms.md`
+- Privacy: [shop.opendata.best/pages/privacy](https://shop.opendata.best/pages/privacy) — AI-channel sections live since 2026-11-28; working copy in `docs/privacy.md`
+- Terms: [shop.opendata.best/pages/terms](https://shop.opendata.best/pages/terms) — AI-channel sections live since 2026-11-28; working copy in `docs/terms.md`
 - Acceptable use: [shop.opendata.best/pages/acceptable-use](https://shop.opendata.best/pages/acceptable-use)
 
 Data is collected from publicly accessible pages in compliance with applicable law, robots.txt

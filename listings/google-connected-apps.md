@@ -1,6 +1,6 @@
 # Listing: Google Connected Apps Platform（预备稿，硬阻塞在 OAuth 2.1）
 
-> 状态：**预备稿；OAuth 2.1 是明文硬要求，未上线前不能提交**
+> 状态：**可提交准备就绪——OAuth 2.1 已上线（2026-11-28）**；剩 Search Console 域名验证与 Kane 账号操作
 > 核实日期：2026-11-28
 > 来源：调研报告 2026-11-27（https://developers.google.com/connected-apps + connected.google.com/console/help/?apply）
 
@@ -13,11 +13,11 @@
 
 | 条件 | 状态 | 说明 |
 |---|---|---|
-| **OAuth 2.1（必需）** | ❌ 硬阻塞 | 开发中；注意 Google 要的是完整 OAuth 2.1 + PKCE + 可能的 DCR |
+| **OAuth 2.1（必需）** | ✅ 已上线 | OAuth 2.1 + PKCE S256 + DCR 全部实现（shop 授权服务器，2026-11-28） |
 | domain token（域名验证） | 🔶 | Search Console 验证 opendata.best，Kane 做 |
 | 测试账号 | 🔶 方案已备 | 同其他平台 |
 | 3+ 示例 prompts | ✅ 已备 | 见下 |
-| 隐私政策 | ⚠️ 等 AI 段落发布 | |
+| 隐私政策 | ✅ AI 段落已发布 2026-11-28 | |
 
 ## 表单文案草稿
 
@@ -38,6 +38,6 @@
 
 ## Kane 需要亲自做的步骤
 
-1. 等 OAuth 2.1 上线
-2. Search Console 验证域名
+1. ~~等 OAuth 2.1 上线~~ ✅ 已上线
+2. Search Console 验证域名（Kane）
 3. 提交 preview 申请
