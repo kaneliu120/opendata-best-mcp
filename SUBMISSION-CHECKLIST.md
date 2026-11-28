@@ -1,21 +1,22 @@
 # SUBMISSION-CHECKLIST — opendata-best MCP 平台上架总表
 
-> 准备日期：2026-11-28；**2026-11-28 更新：Kane 已批准提交**。官方 MCP Registry 条目 `best.opendata.ai/web-intelligence` 已发布（active+isLatest），公开壳仓已建，shop 隐私/条款 AI 段落已上线，OAuth 2.1 已上线。**网页表单平台一律未提交**——每项需 Kane 账号亲自执行。
+> 准备日期：2026-11-28；**2026-11-28 更新：Kane 已批准提交**。官方 MCP Registry 条目 `best.opendata.ai/web-intelligence` 已发布（active+isLatest），公开壳仓已建，shop 隐私/条款 AI 段落已上线，OAuth 2.1 已上线。
+> **2026-11-28 二更（网页表单平台执行结果）**：API.market ✅ 平台级 MCP gateway 已自动生效无需动作；RapidAPI ✅ MCP 转换为平台级自动（`mcp.rapidapi.com` + `x-api-host` 头，无后台开关），allegro/ebay/amazon 三处抽查 tools/list 均返回工具；Circle ✅ intake form 已提交（2026-11-28 11:03 PST，表单回执"您的回复已记录"）；Claude ⏸ 卡在服务端 `/mcp` initialize 无令牌返 200 导致 Claude 误判 no_auth（另一个子任务在修，修完重走"连接并授权"）；Google ⏸ 卡在首问"是否有 Google Play 开发者账号"材料未覆盖，等 Kane 拍板。
 > 详细单平台材料在 `listings/<platform>.md`。
 
 ## 总表
 
 | 平台 | 状态 | 阻塞项 | 建议顺序 |
 |---|---|---|---|
-| API.market MCP 确认 | 🟢 可执行（后台确认，非提交） | 无 | **1**（15 分钟） |
-| RapidAPI MCP 确认 | 🟢 可执行（后台确认，非提交） | 无 | **2**（15 分钟） |
+| API.market MCP 确认 | ✅ **已生效**（2026-11-28 核实） | 平台自动生成 `https://api.market/api/mcp/gateway`，seller 无逐产品开关；公开产品页含 "MCP Integration" 区块 | 完成 |
+| RapidAPI MCP 确认 | ✅ **已生效**（2026-11-28 核实） | 平台级自动：`https://mcp.rapidapi.com` + `x-api-host: <api-slug>.p.rapidapi.com` + `x-api-key`，后台/Studio 全部 6 个设置 tab 无 MCP 开关；allegro/ebay/amazon 三处 curl tools/list 实测返回 6 工具 | 完成 |
 | Coinbase Bazaar curated | 🟢 维护项已清 | ① 主网 ✅ eip155:8453 ② `x402.opendata.best/icon.png` ✅ 200（2026-11-28 实测） | **3**（本周可收尾） |
-| Circle Agent Marketplace | 🟢 材料齐，可提交 | 主网 ✅ 已核实；剩 402 形态实测 | **4**（本周，intake form 1 小时） |
+| Circle Agent Marketplace | ✅ **已提交**（2026-11-28 11:03 PST） | intake form 提交成功（Google Forms 回执"您的回复已记录"）；人工审核中；字段：端点 https://x402.opendata.best、文档 https://x402.opendata.best/openapi.json、联系 kane@opendata.best、类别 Web Search & Research、端点数 172、按行 USDC on Base 计费、Marketing Authorization=Yes；提交前实测未付费 POST 返 HTTP 402 + x402 v2 payload | 完成，待审核 |
 | 官方 MCP Registry | ✅ **已发布** | `best.opendata.ai/web-intelligence` active+isLatest（2026-11-28，命名空间 best.opendata.ai HTTP 验证） | 完成 |
 | AWS Marketplace Agentic Commerce | 🟠 需工程改造 | ① AWS seller 注册（税务+银行）② quote 签名 + payment token 验证（seller SDK 可加速） | **6**（工程排期后） |
-| Claude Connectors Directory | 🟢 前置已清 | OAuth ✅、隐私/条款 ✅（2026-11-28）；需付费 Claude 账号 + 测试 key | **下一批** |
+| Claude Connectors Directory | 🟠 **卡在服务端**（2026-11-28） | 进入 directory/manage/new/connector 流程，填好名称/URL/defer_auth/DCR，但「连接并授权」失败 ref `ofid_f497ce82fd6dfbd9`：服务端 `/mcp` initialize 无令牌返 HTTP 200+合法 serverInfo → Claude 误判 no_auth 跳过 OAuth discovery。shop DCR 本身实测 201 正常。等 channel-edge 改 initialize/首调返 401 或 capabilities 显式标 auth 后重走 | 等服务端修复 |
 | ChatGPT Apps Directory | 🟠 等 Kane 拍板 | OAuth/隐私 ✅；**政策风险最高**未变 + 演示视频 + 组织验证；本轮不提交 | 单独决策 |
-| Google Connected Apps | 🟢 前置已清 | OAuth ✅（2026-11-28）；需 Search Console 域名验证 | **下一批** |
+| Google Connected Apps | 🟠 **卡在材料缺失**（2026-11-28） | 打开 connected.google.com/console/help/?apply 首问即"您是否已有 Google Play 开发者账号？"——材料未覆盖；注册费 $25/年。等 Kane 拍板是否已有/愿注册 | 等 Kane 拍板 |
 | Microsoft Copilot | ⚪ 建议观望 | 企业验证 + 非 PKCE OAuth 适配，ROI 最低 | P2 暂缓 |
 
 ## 跨平台共同阻塞项（解决一个解锁一片）
