@@ -9,7 +9,7 @@
 |---|---|---|---|
 | API.market MCP 确认 | 🟢 可执行（后台确认，非提交） | 无 | **1**（15 分钟） |
 | RapidAPI MCP 确认 | 🟢 可执行（后台确认，非提交） | 无 | **2**（15 分钟） |
-| Coinbase Bazaar curated | 🟡 维护：补 x402 图标 | ① 主网 ✅ 已核实 eip155:8453 ② `x402.opendata.best/icon.png` 仍 404——x402 渠道容器需重建到 main 7ef7270 | **3**（本周） |
+| Coinbase Bazaar curated | 🟢 维护项已清 | ① 主网 ✅ eip155:8453 ② `x402.opendata.best/icon.png` ✅ 200（2026-11-28 实测） | **3**（本周可收尾） |
 | Circle Agent Marketplace | 🟢 材料齐，可提交 | 主网 ✅ 已核实；剩 402 形态实测 | **4**（本周，intake form 1 小时） |
 | 官方 MCP Registry | ✅ **已发布** | `best.opendata.ai/web-intelligence` active+isLatest（2026-11-28，命名空间 best.opendata.ai HTTP 验证） | 完成 |
 | AWS Marketplace Agentic Commerce | 🟠 需工程改造 | ① AWS seller 注册（税务+银行）② quote 签名 + payment token 验证（seller SDK 可加速） | **6**（工程排期后） |
@@ -29,7 +29,7 @@
 
 ### 3. `/icon.png` 部署
 - ✅ `https://ai.opendata.best/icon.png` 已上线（2026-11-28，channel-edge main 7ef7270）
-- ⚠️ `https://x402.opendata.best/icon.png` 仍 404——x402 渠道容器需重建到 main 7ef7270（代码已在 main）
+- ✅ `https://x402.opendata.best/icon.png` 也已 200（2026-11-28 实测，icon 路由早已在 3973254 镜像里）
 
 ### 4. ~~隐私/条款 AI 渠道段落发布~~ ✅ 已发布（2026-11-28）
 - shop main 6a6f397e：`apps/web/app/i18n/static-docs.json` privacy/terms 各加 4 个 AI 段落（英文全文，17 语言镜像结构占位句待翻译流程）
