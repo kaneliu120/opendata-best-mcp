@@ -11,6 +11,7 @@ event ticketing, business directories, app stores and more.
 - **Free discovery endpoint:** `https://ai.opendata.best/public/mcp` (browse the catalog without an account)
 - **Sign up / top up / API keys:** [shop.opendata.best](https://shop.opendata.best)
 - **Protocol:** MCP `2025-06-18` / `2026-07-28`, Streamable HTTP, stateless (no session affinity needed)
+- **Official MCP Registry:** [`best.opendata.ai/web-intelligence`](https://registry.modelcontextprotocol.io/v0.1/servers?search=best.opendata.ai) — published 2026-11-28 (`active`, `isLatest`)
 
 ## Why opendata-best
 

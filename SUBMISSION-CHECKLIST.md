@@ -40,16 +40,18 @@
 - github.com/kaneliu120/opendata-best-mcp，description+homepage+topics 已设置
 - 公开前红线 grep 自查已过
 
-## 测试账号方案（审核员用，**未创建任何 key**）
+## 测试账号（审核员用，✅ 已创建 2026-11-28）
 
-统一方案，各平台共用或按平台分立：
+四个 review 用户已在 shop 生产建好（claude / chatgpt / google / shared 共用）：
 
-| 项 | 方案 |
+| 项 | 现状 |
 |---|---|
-| key 形态 | 审核专用 `odk_review_<platform>`（shop 后台手动创建， Kane 操作） |
-| 余额 | 每个 key 预充 $5（约 1000 行额度），足够审核 |
-| 权限 | 与普通用户相同，无特权（审核要看真实体验） |
-| 生命周期 | 审核结束后禁用；长期有效的平台（ChatGPT 硬要求长期）保留但每季度复审 |
+| 账号 | `review-<platform>@opendata.best` 密码登录（OAuth 授权流同样可用），邮箱均标记已验证 |
+| key 形态 | 每账号一个 `odk_...` key（名称 `review-<platform>-r3`），前缀：`odk_8NTT37WM`(claude) / `odk_myTeyScY`(chatgpt) / `odk_efGtBMrq`(google) / `odk_zo3ZKKEU`(shared) |
+| 余额 | 每账号 $5.00（约 1000 行额度），已端到端验证 `get_account_usage` 返回 balanceMicrousd 5000000 |
+| 权限 | 与普通用户相同，无特权 |
+| 明文存放 | Mac `~/.factory/secrets/ai-review-keys.env`（0600，不进任何仓库）；r1/r2 钥匙已撤销 |
+| 生命周期 | 审核结束后禁用；ChatGPT 等要求长期有效的平台保留但每季度复审 |
 | 文档 | 随申请表单附：示例 prompt 3 条 + 预期结果 + 计费说明（每行 $0.005，空结果不收费） |
 | 安全 | key 只通过平台审核表单的安全字段提交，不写进任何公开材料/仓库 |
 
