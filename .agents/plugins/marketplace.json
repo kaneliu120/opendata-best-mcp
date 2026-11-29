@@ -1,0 +1,20 @@
+{
+  "name": "opendata-best",
+  "interface": {
+    "displayName": "OpenData Best"
+  },
+  "plugins": [
+    {
+      "name": "opendata-best",
+      "source": {
+        "source": "local",
+        "path": "./plugins/opendata-best"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Data"
+    }
+  ]
+}

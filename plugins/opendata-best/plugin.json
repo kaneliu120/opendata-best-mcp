@@ -1,0 +1,52 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "opendata-best",
+  "version": "1.0.0",
+  "description": "Live structured web data for AI agents: 114 public sources (ecommerce, travel, jobs, real estate, food delivery, events, local businesses) through the OpenData Best remote MCP server, billed per delivered row.",
+  "author": {
+    "name": "OpenData Best",
+    "email": "kane@opendata.best",
+    "url": "https://shop.opendata.best"
+  },
+  "homepage": "https://ai.opendata.best",
+  "repository": "https://github.com/kaneliu120/opendata-best-mcp",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "web-data",
+    "ecommerce",
+    "travel",
+    "jobs",
+    "real-estate",
+    "price-monitoring",
+    "lead-generation",
+    "opendata"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "opendata-best": {
+          "trust": "untrusted",
+          "costs": {
+            "run_extraction": {
+              "credits": [
+                0,
+                0.1
+              ],
+              "note": "US$0.005 per delivered row by default, at most 20 rows per call; zero rows are free"
+            },
+            "get_job_results": {
+              "credits": [
+                0,
+                0.1
+              ],
+              "note": "only rows not delivered before are billed"
+            }
+          },
+          "spend_limit": 1,
+          "cost_unit": "USD"
+        }
+      }
+    }
+  }
+}

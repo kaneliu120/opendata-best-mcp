@@ -117,6 +117,27 @@ the shop.opendata.best sign-in and consent screen and no key handling is needed.
 See `listings/chatgpt.md` in this repository for the directory-listing status.
 </details>
 
+<details open><summary><b>Agent plugins and skills</b> (Hermes, Claude Code, Factory, Codex, Gemini CLI, Antigravity, pi)</summary>
+
+This repository is also a plugin marketplace. The [`plugins/opendata-best`](plugins/opendata-best)
+package adds the MCP server plus a skill that teaches the agent the search → describe → run
+workflow, the cost rules and the full source list. It contains no key: the client signs you in
+with OAuth on first use.
+
+| Client | Install |
+|---|---|
+| Hermes Agent | `hermes plugins install kaneliu120/opendata-best-mcp` |
+| Claude Code | `claude plugin marketplace add kaneliu120/opendata-best-mcp` → `claude plugin install opendata-best@opendata-best` |
+| Factory Droid | `droid plugin marketplace add kaneliu120/opendata-best-mcp`, then `/plugins` |
+| Codex | `codex plugin marketplace add kaneliu120/opendata-best-mcp`, then `/plugins` |
+| Gemini CLI | `gemini extensions install https://github.com/kaneliu120/opendata-best-mcp` |
+| Antigravity | `agy plugin install https://github.com/kaneliu120/opendata-best-mcp/tree/main/plugins/opendata-best` |
+| pi | `pi install npm:pi-opendata-mcp` |
+| Any skills-compatible agent | `npx skills add kaneliu120/opendata-best-mcp` |
+
+More clients: [plugins/opendata-best/skills/opendata-best/references/clients.md](plugins/opendata-best/skills/opendata-best/references/clients.md).
+</details>
+
 ### 3. Try it
 
 Ask your agent:

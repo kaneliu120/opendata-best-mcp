@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "opendata-best": {
+      "serverUrl": "https://ai.opendata.best/mcp"
+    }
+  }
+}

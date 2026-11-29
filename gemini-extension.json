@@ -1,0 +1,11 @@
+{
+  "name": "opendata-best",
+  "version": "1.0.0",
+  "description": "Live structured web data for AI agents: 114 public sources (ecommerce, travel, jobs, real estate, food delivery, events, local businesses) through the OpenData Best remote MCP server, billed per delivered row.",
+  "mcpServers": {
+    "opendata-best": {
+      "httpUrl": "https://ai.opendata.best/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}
