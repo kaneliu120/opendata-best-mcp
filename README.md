@@ -1,5 +1,7 @@
 # OpenData Best — Real-time Web Data MCP Server
 
+[![GitHub Wiki](https://img.shields.io/badge/docs-GitHub%20Wiki-0969da)](https://github.com/kaneliu120/opendata-best-mcp/wiki) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/kaneliu120/opendata-best-mcp)
+
 **Live web data for AI agents: 114 public data sources, 200+ extraction tools, billed per delivered row.**
 
 `opendata-best` is a remote MCP server (Streamable HTTP, stateless) that gives your AI assistant
