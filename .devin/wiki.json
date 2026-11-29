@@ -1,0 +1,76 @@
+{
+  "repo_notes": [
+    {
+      "content": "This repository holds the public documentation, MCP Registry metadata (server.json), OpenAPI description (openapi.json), agent plugin package (plugins/opendata-best with a skill and its references), Gemini CLI extension manifest (gemini-extension.json, GEMINI.md), directory listing notes (listings/) and legal working copies (docs/) for the OpenData Best remote MCP server. The server itself runs at https://ai.opendata.best/mcp (Streamable HTTP, stateless) and is not implemented in this repository; the wiki should explain how to connect to it and what it offers, using the files here as the source of truth.",
+      "author": "Kane Liu"
+    },
+    {
+      "content": "The server exposes five generic tools (search_sources, describe_source, run_extraction, get_job_results, get_account_usage) over 114 public web data sources, plus per-vertical endpoints /pack/{vertical}/mcp, per-source endpoints /s/{site}/mcp and a free keyless discovery endpoint /public/mcp. Authentication is OAuth 2.1 through shop.opendata.best or an odk_ API key.",
+      "author": "Kane Liu"
+    },
+    {
+      "content": "When documenting AI client setup, describe Claude (Claude.ai and Claude Desktop custom connectors, Claude Code `claude mcp add`) and Gemini CLI (`gemini mcp add`, Gemini CLI extension) first. Contact: kane@opendata.best. Do not publish personal addresses or phone numbers. Billing on every channel is per delivered row (one row = one entity: one product, listing, job, hotel or business). Zero-row results, collection failures and timeouts are not charged; re-reading delivered rows is free.",
+      "author": "Kane Liu"
+    },
+    {
+      "content": "Ready-made spreadsheets: OpenData Shop (https://shop.opendata.best) sells 124 CSV/Excel datasets in 10 shop collections (real estate, e-commerce, social and ads, food delivery, travel, local business, B2B, jobs, events, apps and developers); together with 3 data-quality and web tools they form the 11 categories of the public catalog. Every source has a specification page at https://kaneliu120.github.io/datasets/<site-slug>/ and a free sample CSV. When a page explains how to get data without code, point readers to the shop product page https://shop.opendata.best/products/<handle>.",
+      "author": "Kane Liu"
+    }
+  ],
+  "pages": [
+    {
+      "title": "Overview",
+      "purpose": "What OpenData Best is, what the remote MCP server does, the main URLs (ai.opendata.best/mcp, /public/mcp, shop.opendata.best) and how the repository is organised."
+    },
+    {
+      "title": "Remote MCP Server and Endpoints",
+      "purpose": "Document the endpoints described in README.md, server.json and openapi.json: /mcp, /public/mcp, /pack/{vertical}/mcp, /s/{site}/mcp, /packs and /healthz, protocol versions and transport."
+    },
+    {
+      "title": "Connecting Claude",
+      "purpose": "Step-by-step setup for Claude.ai and Claude Desktop custom connectors with OAuth and for Claude Code with `claude mcp add`, including the API key header variant.",
+      "parent": "Remote MCP Server and Endpoints"
+    },
+    {
+      "title": "Connecting Gemini CLI",
+      "purpose": "Setup for Gemini CLI with `gemini mcp add` and with the Gemini CLI extension defined by gemini-extension.json and GEMINI.md.",
+      "parent": "Remote MCP Server and Endpoints"
+    },
+    {
+      "title": "Agent Plugin and Skill",
+      "purpose": "Document plugins/opendata-best: plugin manifests, .mcp.json, the opendata-best skill (SKILL.md) and its references (billing-and-auth.md, clients.md, sources.md), and the marketplace files in .claude-plugin/ and .agents/plugins/."
+    },
+    {
+      "title": "Tools Reference",
+      "purpose": "Inputs, outputs and billing behaviour of search_sources, describe_source, run_extraction, get_job_results and get_account_usage, with the search, describe, run workflow."
+    },
+    {
+      "title": "Data Coverage",
+      "purpose": "The 114 MCP sources grouped by vertical as listed in README.md and plugins/opendata-best/skills/opendata-best/references/sources.md, with example prompts per vertical."
+    },
+    {
+      "title": "Authentication",
+      "purpose": "OAuth 2.1 (authorization code with PKCE, dynamic client registration, scopes ai:extract and ai:read) and API keys (Authorization: Bearer odk_..., x-api-key)."
+    },
+    {
+      "title": "Billing and Limits",
+      "purpose": "Per-row pricing (default $0.005 per row), wallet holds and capture, what is never charged, concurrency and daily row limits."
+    },
+    {
+      "title": "OpenData Shop Spreadsheet Datasets",
+      "purpose": "How the MCP sources relate to the 124 ready-made CSV/Excel datasets on https://shop.opendata.best, the 11 catalog categories and the per-source specification pages on kaneliu120.github.io/datasets/."
+    },
+    {
+      "title": "Directory Listings",
+      "purpose": "Summarise the listing notes in listings/ and SUBMISSION-CHECKLIST.md: which directories and marketplaces list the server and their status."
+    },
+    {
+      "title": "Privacy, Terms and Acceptable Use",
+      "purpose": "Summarise docs/privacy.md and docs/terms.md and link the live pages on shop.opendata.best."
+    },
+    {
+      "title": "Validation Scripts",
+      "purpose": "Document scripts/validate_plugin.py and scripts/gen_skill_references.py and how they keep the plugin package consistent."
+    }
+  ]
+}

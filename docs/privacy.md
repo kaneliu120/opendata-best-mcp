@@ -38,7 +38,7 @@ kane@opendata.best.
 
 ## What your AI assistant sends us
 
-`[NEW — needs publishing]` When you connect an AI assistant (Claude, ChatGPT, Cursor, VS Code
+`[NEW — needs publishing]` When you connect an AI assistant (Claude, Gemini CLI, ChatGPT, VS Code
 or another MCP client) to `ai.opendata.best`:
 
 - The assistant sends tool calls on your behalf, containing the parameters you asked for

@@ -76,22 +76,6 @@ For clients that support header configuration in JSON (or if you prefer an API k
 ```
 </details>
 
-<details><summary><b>Cursor</b> (<code>~/.cursor/mcp.json</code>)</summary>
-
-```json
-{
-  "mcpServers": {
-    "opendata-best": {
-      "url": "https://ai.opendata.best/mcp",
-      "headers": {
-        "Authorization": "Bearer odk_YOUR_KEY"
-      }
-    }
-  }
-}
-```
-</details>
-
 <details><summary><b>VS Code</b> (<code>mcp.json</code> / settings)</summary>
 
 ```json

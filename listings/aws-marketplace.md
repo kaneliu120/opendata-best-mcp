@@ -28,7 +28,7 @@ AWS 的 Agentic Commerce **不是**标准的 x402 协议直接使用，而是 x4
 | 区域：仅 us-east-1；只有 public usage offer；不支持免费试用/免费定价/private offer | — | ✅ 接受 |
 | 官方提供 seller SDK（Python/TypeScript）+ agent skill `aws-marketplace-agentic-commerce` 辅助改造 | — | 可降低工作量 |
 
-**结论：Agentic Commerce 需要一次专门的工程迭代（quote 签名 + payment token 验证 + 可能的 HTTP 402 形态），不是零成本接入。** AWS 提供 seller SDK 和 Claude/Cursor 用的 agent skill（aws/agent-toolkit-for-aws 仓库）可以大幅加速。estimated cost per request 填 `0.005 to 0.1`（1–20 行 × $0.005）。
+**结论：Agentic Commerce 需要一次专门的工程迭代（quote 签名 + payment token 验证 + 可能的 HTTP 402 形态），不是零成本接入。** AWS 提供 seller SDK 和 Claude 等编码助手用的 agent skill（aws/agent-toolkit-for-aws 仓库）可以大幅加速。estimated cost per request 填 `0.005 to 0.1`（1–20 行 × $0.005）。
 
 ## 提交入口
 
