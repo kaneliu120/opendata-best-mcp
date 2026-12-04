@@ -56,8 +56,7 @@ applies to the AI channel only.)
 
 Most interactive extraction jobs finish inside the synchronous wait window; larger jobs keep
 running in the background and their rows stay retrievable for **24 hours** after completion.
-Historical shop orders: most orders arrive within 24–48 hours of payment, and delivery is
-guaranteed within 72 hours of payment.
+Shop orders: delivery is guaranteed within 30 minutes of payment.
 
 ## Access and use
 
