@@ -4,7 +4,9 @@
 
 **All 127 Actors and Workers on every channel:** [docs/ACTORS_AND_CHANNELS.md](docs/ACTORS_AND_CHANNELS.md) · [Apify Store](https://apify.com/lentic_clockss) · [API.market store](https://api.market/store/opendata-best) · [Actor wiki directory](https://kaneliu120.github.io/wiki/apify-actors/)
 
-**Live web data for AI agents: 114 public data sources, 200+ extraction tools, billed per delivered row.**
+**Live web data for AI agents: 181 public data sources, 321 endpoints, billed per delivered row.**
+
+Counts are from December 2026; `GET https://ai.opendata.best/packs` returns the live list.
 
 `opendata-best` is a remote MCP server (Streamable HTTP, stateless) that gives your AI assistant
 direct access to structured, real-time data collected from public web sources: e-commerce
@@ -166,20 +168,21 @@ the assistant-facing server described above.
 
 ## Data coverage
 
-114 sources grouped by vertical. `GET https://ai.opendata.best/packs` returns the live list;
+181 sources and 321 endpoints in December 2026, grouped by vertical below with examples.
+`GET https://ai.opendata.best/packs` returns the live list and counts;
 `search_sources` queries it by keyword.
 
-| Vertical | Sources (examples) | Count |
-|---|---|---|
-| eCommerce | Amazon, eBay, Walmart, Etsy, Alibaba 1688, Allegro, Shopee, Lazada, Mercado Libre, Temu, Target, Costco, Coupang, Rakuten, SHEIN, DHgate, Faire, Global Sources, Mercari, Monotaro, OLX, Watsons, asos, cdiscount | 24 |
-| Travel | Agoda, Airbnb, Booking.com, Expedia, Trip.com, Tripadvisor, Skyscanner, Traveloka, Travelstart, Despegar | 10 |
-| Jobs | Indeed, Glassdoor, Seek, Upwork, Freelancer, Bayt | 6 |
-| Real estate & data portals | Zillow, Realtor.com, Rightmove, Zoopla, Immobilienscout24, Idealista, Immobiliare, Fotocasa-class regional portals (31 total incl. app stores & public data) | 31 |
-| Food delivery | DoorDash, Uber Eats, Deliveroo, foodpanda, foodora, Grab, iFood, PedidosYa, Rappi, Talabat, Wolt, Instacart | 12 |
-| Events & tickets | Ticketmaster, SeatGeek, StubHub, Eventbrite, Eventim, AXS | 6 |
-| Business & services | Yelp, ThomasNet, Kompass, Europages, IndiaMART, Fiverr, TaskRabbit, Thumbtack-class local services, Xometry, iPros | 15 |
-| Social & media | Reddit, Telegram public channels, Nextdoor, Hacker News | 4 |
-| Other | Google Maps, IMDb, Hugging Face, GitHub, Douban, Polymarket, US permits & licenses | 7 |
+| Vertical | Sources (examples) |
+|---|---|
+| eCommerce | Amazon, eBay, Walmart, Etsy, Alibaba 1688, Allegro, Shopee, Lazada, Mercado Libre, Temu, Target, Costco, Coupang, Rakuten, SHEIN, DHgate, Faire, Global Sources, Mercari, Monotaro, OLX, Watsons, asos, cdiscount |
+| Travel | Agoda, Airbnb, Booking.com, Expedia, Trip.com, Tripadvisor, Skyscanner, Traveloka, Travelstart, Despegar |
+| Jobs | Indeed, Glassdoor, Seek, Upwork, Freelancer, Bayt |
+| Real estate & data portals | Zillow, Realtor.com, Rightmove, Zoopla, Immobilienscout24, Idealista, Immobiliare, Fotocasa-class regional portals, app stores and public data |
+| Food delivery | DoorDash, Uber Eats, Deliveroo, foodpanda, foodora, Grab, iFood, PedidosYa, Rappi, Talabat, Wolt, Instacart |
+| Events & tickets | Ticketmaster, SeatGeek, StubHub, Eventbrite, Eventim, AXS |
+| Business & services | Yelp, ThomasNet, Kompass, Europages, IndiaMART, Fiverr, TaskRabbit, Thumbtack-class local services, Xometry, iPros |
+| Social & media | Reddit, Telegram public channels, Nextdoor, Hacker News |
+| Other | Google Maps, IMDb, Hugging Face, GitHub, Douban, Polymarket, US permits & licenses |
 
 Row pricing default: **5000 micro-USD per row ($0.005)**. Every source carries its own
 `maxRows` per call (typically 10–20 rows); larger collections are paginated through
