@@ -27,7 +27,7 @@
 | 公开 GitHub 壳仓 | ✅ 已公开（2026-11-28） | github.com/kaneliu120/opendata-best-mcp（Kane 已批准提交） |
 | LICENSE（非 GPL） | ✅ 已备 | MIT（本仓） |
 | PNG 图标 | ✅ 已上线 | `https://ai.opendata.best/icon.png` 200 image/png（2026-11-28，channel-edge main 7ef7270 部署后） |
-| 描述 ≤100 字符 | ✅ | "114 real-time structured web data sources for AI agents, billed per delivered row."（88 字符） |
+| 描述 ≤100 字符 | ✅ | "180+ real-time structured web data sources for AI agents, billed per delivered row."（89 字符） |
 | server.json 符合 2025-12-11 schema | ✅ 已备 | 见本仓 server.json |
 | 域名验证 | ✅ HTTP 验证已在 ai.opendata.best 上线 | `https://ai.opendata.best/.well-known/mcp-registry-auth` 200（2026-11-28，与 x402 同一把 ed25519 密钥，签名私钥留在部署服务器上不出机）——命名空间 `best.opendata.ai/*` 可直接发布；`best.opendata/*`（apex）需另加 DNS TXT 或 apex HTTP |
 
@@ -57,7 +57,7 @@ process in this thread. Values read from the official MCP Registry on 2026-11-28
 | License | MIT (repository); the service is commercial, pay-per-row |
 | Docs | https://shop.opendata.best |
 
-**What it does:** 114 real-time structured web data sources (ecommerce, travel,
+**What it does:** 180+ real-time structured web data sources (ecommerce, travel,
 jobs, real estate, food delivery, events) as MCP tools, billed per delivered row
 in USDC on Base via x402 v2 — zero rows and failures are never charged.
 initialize and tools/list answer without payment (200 tools).

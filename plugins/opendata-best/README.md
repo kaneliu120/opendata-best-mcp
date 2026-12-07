@@ -3,8 +3,8 @@
 Portable plugin for coding agents that connects them to the
 [OpenData Best](https://ai.opendata.best) remote MCP server and teaches them how to use it.
 Ask your agent for live product prices, hotel rates, job postings, property listings, restaurant
-menus, event tickets or Google Maps places, and it returns structured rows from 181 public
-data sources (December 2026; the live list is at https://ai.opendata.best/packs).
+menus, event tickets or Google Maps places, and it returns structured rows from public web
+data sources (live list: https://ai.opendata.best/packs).
 
 The package follows the [Agent Plugins v1.0.0](https://agent-plugins.org) format and also ships a
 Claude Code layout for Claude Code and Factory Droid:

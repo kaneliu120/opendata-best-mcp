@@ -60,7 +60,7 @@ https://console.aws.amazon.com/partnercentral/products
 - **Public key source**: 建议 JWKS endpoint URL（需我们新部署 `/.well-known/jwks.json`）或 AWS KMS key（Kane 的 AWS 账户内创建，更简单）
 - **Product categories**（最多 3 个，建议）: AI Agents & Tools 类目下选最接近的；外加 Data/Analytics 类
 - **Short description**（草稿）:
-  > Real-time structured web data for AI agents: 114 public sources (ecommerce, travel, jobs, real estate, food delivery, events) as MCP tools, pay-per-row. Zero rows and failures never charged.
+  > Real-time structured web data for AI agents: 180+ public sources (ecommerce, travel, jobs, real estate, food delivery, events) as MCP tools, pay-per-row. Zero rows and failures never charged.
 - **MCP usage instructions**（≤4000 字符，草稿要点）:
   - 连接 URL、x402 支付流程（unpaid → 402 quote → AgentCore payment token → retry）
   - 5 个通用工具 vs `/x402/mcp` 的 200 个具体工具

@@ -6,7 +6,7 @@
     "url": "https://shop.opendata.best"
   },
   "metadata": {
-    "description": "OpenData Best plugin and skill for coding agents: live web data from 114 public sources as structured rows.",
+    "description": "OpenData Best plugin and skill for coding agents: live web data from 180+ public sources as structured rows.",
     "version": "1.0.0"
   },
   "plugins": [
@@ -14,7 +14,7 @@
       "name": "opendata-best",
       "source": "./plugins/opendata-best",
       "version": "1.0.0",
-      "description": "Live structured web data for AI agents: 114 public sources (ecommerce, travel, jobs, real estate, food delivery, events, local businesses) through the OpenData Best remote MCP server, billed per delivered row.",
+      "description": "Live structured web data for AI agents: 180+ public sources (ecommerce, travel, jobs, real estate, food delivery, events, local businesses) through the OpenData Best remote MCP server, billed per delivered row.",
       "author": {
         "name": "OpenData Best",
         "email": "kane@opendata.best",

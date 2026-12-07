@@ -1,7 +1,7 @@
 # Using OpenData Best in Clay
 
 OpenData Best returns live public web data as structured rows: job postings, local businesses,
-marketplace sellers and B2B company directories, from 114 sources. Each call collects fresh data
+marketplace sellers and B2B company directories (live list: https://ai.opendata.best/packs). Each call collects fresh data
 on demand and bills **$0.005 per delivered row**. Calls that return zero rows, fail upstream or time
 out are not charged.
 

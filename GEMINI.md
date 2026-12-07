@@ -1,6 +1,6 @@
 # OpenData Best
 
-The `opendata-best` MCP server returns live, structured data from 114 public websites
+The `opendata-best` MCP server returns live, structured data from public websites
 (ecommerce, travel, jobs, real estate, food delivery, events, local businesses, app stores) as
 one row per entity. Rows are billed per delivered row from the user's prepaid wallet
 (default US$0.005 per row; zero rows, failures and timeouts are free).

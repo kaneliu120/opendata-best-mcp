@@ -23,7 +23,7 @@
 
 - **Name**: OpenData Best Web Data
 - **Description**:
-  > Real-time structured web data from 114 public sources for Gemini-powered agents: ecommerce prices and listings, travel rates, job postings, real-estate listings, food delivery, events and business directories. Metered per delivered row; empty results are never charged.
+  > Real-time structured web data from public web sources for Gemini-powered agents: ecommerce prices and listings, travel rates, job postings, real-estate listings, food delivery, events and business directories. Metered per delivered row; empty results are never charged.
 - **Example prompts**（3+）:
   1. "Find available data sources for flight prices."
   2. "Extract 5 product rows for 'wireless earbuds' from Amazon via opendata-best."

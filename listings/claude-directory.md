@@ -35,9 +35,9 @@ https://claude.ai/directory/manage — 10 步提交向导（需付费 Claude 计
 
 - **Name**: OpenData Best — Web Data
 - **Tagline/short**:
-  > Real-time web data from 114 public sources — ecommerce, travel, jobs, real estate and more. Pay per row, never for empty results.
+  > Real-time web data from public sources across ecommerce, travel, jobs, real estate and more. Pay per row, never for empty results. Live list: https://ai.opendata.best/packs
 - **Long description**:
-  > OpenData Best gives Claude access to live, structured data collected on demand from 114 public web sources: product prices and listings across 24 ecommerce marketplaces, hotel and travel rates on 10 travel sites, job postings, real-estate listings across 31 regional portals, restaurant and delivery data, event tickets, business directories and more.
+  > OpenData Best gives Claude access to live, structured data collected on demand from public web sources: product prices and listings across 24 ecommerce marketplaces, hotel and travel rates on 10 travel sites, job postings, real-estate listings across 31 regional portals, restaurant and delivery data, event tickets, business directories and more.
   >
   > Ask what data is available (`search_sources`), inspect any source's exact inputs (`describe_source`), then extract rows with `run_extraction`. Every row is one entity — one product, one listing, one job posting. Usage is billed per delivered row from a prepaid wallet; empty results, failures and timeouts are never charged.
   >

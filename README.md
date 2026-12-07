@@ -4,9 +4,9 @@
 
 **All 127 Actors and Workers on every channel:** [docs/ACTORS_AND_CHANNELS.md](docs/ACTORS_AND_CHANNELS.md) · [Apify Store](https://apify.com/lentic_clockss) · [API.market store](https://api.market/store/opendata-best) · [Actor wiki directory](https://kaneliu120.github.io/wiki/apify-actors/)
 
-**Live web data for AI agents: 181 public data sources, 321 endpoints, billed per delivered row.**
+**Live web data for AI agents from public sources, billed per delivered row. Live list: https://ai.opendata.best/packs**
 
-Counts are from December 2026; `GET https://ai.opendata.best/packs` returns the live list.
+`GET https://ai.opendata.best/packs` returns the live list of sources.
 
 `opendata-best` is a remote MCP server (Streamable HTTP, stateless) that gives your AI assistant
 direct access to structured, real-time data collected from public web sources: e-commerce
@@ -168,8 +168,7 @@ the assistant-facing server described above.
 
 ## Data coverage
 
-181 sources and 321 endpoints in December 2026, grouped by vertical below with examples.
-`GET https://ai.opendata.best/packs` returns the live list and counts;
+Grouped by vertical below with examples. `GET https://ai.opendata.best/packs` returns the live list;
 `search_sources` queries it by keyword.
 
 | Vertical | Sources (examples) |

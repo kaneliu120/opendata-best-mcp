@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "best.opendata.ai/web-intelligence",
   "title": "OpenData Best Web Intelligence",
-  "description": "114 real-time structured web data sources for AI agents, billed per delivered row.",
+  "description": "180+ real-time structured web data sources for AI agents, billed per delivered row.",
   "version": "1.0.0",
   "websiteUrl": "https://ai.opendata.best",
   "repository": {
