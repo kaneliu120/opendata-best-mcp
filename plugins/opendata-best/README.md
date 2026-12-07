@@ -42,9 +42,9 @@ registration). Clients without MCP OAuth can send an `odk_...` API key as
 `Authorization: Bearer ...` from their own secret settings.
 
 Catalog tools (`search_sources`, `describe_source`, `get_account_usage`) are free. Collection
-(`run_extraction`, `get_job_results`) is billed per delivered row from your prepaid wallet: US$0.005
+(`run_extraction`, `get_job_results`) is billed per delivered row from your prepaid OpenData balance: US$0.005
 per row by default, at most 20 rows per call; zero rows, failures and timeouts are never charged.
-New accounts include a small trial credit.
+New accounts can claim a US$1 free credit once on the [Balance page](https://shop.opendata.best/pages/account/balance) (verified email needed).
 
 In Hermes the server is marked `trust: untrusted`, so every billable call asks for approval and
 shows its declared cost, with a default budget of US$1 per chat (`spend_limit`). Change both in your

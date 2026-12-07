@@ -19,7 +19,7 @@ RapidAPI 自动把已上架 REST API 的端点转换为 MCP tools——**零开�
 
 ## 注意
 
-- RapidAPI 的 MCP 转换是把 REST 端点暴露成 MCP tools，用户仍走 RapidAPI 订阅——**与我们的 x402/钱包渠道无冲突**，各渠道独立计费。
+- RapidAPI 的 MCP 转换是把 REST 端点暴露成 MCP tools，用户仍走 RapidAPI 订阅——**与我们的 x402/余额渠道无冲突**，各渠道独立计费。
 - 我们 gateway 的幂等/计费设计（`Rows=` 高水位）对 MCP 转换后的多次读取同样友好：重复读不计费。
 
 ## 前置条件

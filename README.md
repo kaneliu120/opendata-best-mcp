@@ -15,7 +15,8 @@ event ticketing, business directories, app stores and more.
 
 - **Server URL:** `https://ai.opendata.best/mcp`
 - **Free discovery endpoint:** `https://ai.opendata.best/public/mcp` (browse the catalog without an account)
-- **Sign up / top up / API keys:** [shop.opendata.best](https://shop.opendata.best)
+- **Sign up / API keys:** [shop.opendata.best/pages/account/ai](https://shop.opendata.best/pages/account/ai)
+- **Top up your OpenData balance:** [shop.opendata.best/pages/account/balance](https://shop.opendata.best/pages/account/balance)
 - **Protocol:** MCP `2025-06-18` / `2026-07-28`, Streamable HTTP, stateless (no session affinity needed)
 - **Official MCP Registry:** [`best.opendata.ai/web-intelligence`](https://registry.modelcontextprotocol.io/v0.1/servers?search=best.opendata.ai) — published 2026-11-28 (`active`, `isLatest`)
 
@@ -35,9 +36,11 @@ event ticketing, business directories, app stores and more.
 
 ### 1. Get an API key (or skip this with OAuth)
 
-Create an account at [shop.opendata.best](https://shop.opendata.best), top up the wallet
-(PayPal, Wise, or supported stablecoins) and generate an `odk_...` API key. New accounts include a
-small trial credit (currently US$1) so you can evaluate the service before spending.
+Create an account at [shop.opendata.best](https://shop.opendata.best), top up your OpenData balance
+on the [Balance page](https://shop.opendata.best/pages/account/balance) (PayPal, Wise, or supported stablecoins) and generate an `odk_...`
+API key at [shop.opendata.best/pages/account/ai](https://shop.opendata.best/pages/account/ai). New
+accounts can claim a US$1 free credit once on the Balance page (verified email needed) so you can
+evaluate the service before spending. The same balance also pays for shop orders.
 
 **OAuth clients need no key at all:** MCP clients with OAuth 2.1 support (Claude connectors,
 ChatGPT developer-mode connectors) sign you in through the shop's authorization server on
@@ -149,7 +152,7 @@ whole catalog (sign-in required — for keyless browsing use `/public/mcp`):
 | `describe_source` | Full detail for one source: endpoints, input schemas, examples, pricing. | Free |
 | `run_extraction` | Start a collection job on one endpoint and wait for it synchronously. If the job outlasts the wait budget you get a `jobId` with `status=running`. | Per delivered row |
 | `get_job_results` | Read more rows of a running job. Re-reading rows already delivered is free. | Per newly delivered row |
-| `get_account_usage` | Wallet balance, held amount for running jobs, rows delivered in 24 h. | Free |
+| `get_account_usage` | OpenData balance, held amount for running jobs, rows delivered in 24 h. | Free |
 
 ### Specialized endpoints
 
@@ -205,13 +208,13 @@ To browse the catalog without an account use the free discovery endpoint
 ## Billing in detail
 
 - Rows are priced per source in micro-USD; the default is $0.005/row.
-- On dispatch the service reserves `rows × unit price` from your wallet; the capture is a
+- On dispatch the service reserves `rows × unit price` from your OpenData balance; the capture is a
   cumulative high-water mark of rows actually delivered; the unused hold is released when the
   job finishes.
 - **Never charged:** zero-row results, collection failures, upstream timeouts, re-reading rows
   already delivered.
 - Marketplace gateway users (AWS Marketplace, other aggregators) are metered by their platform
-  instead; the wallet is not involved.
+  instead; your OpenData balance is not involved.
 - Hard safety limits: ≤3 concurrent jobs per account, ≤2,000 delivered+reserved rows per 24 h
   per account across all sources.
 

@@ -23,7 +23,7 @@
 
 | 条件 | 状态 | 说明 |
 |---|---|---|
-| 官方 Registry active+isLatest | ✅ 已有 x402 条目 / ✅ AI 条目本轮发布 | 现有条目是 x402 面（`best.opendata.x402/web-intelligence`）。本轮（2026-11-28）发布 `best.opendata.ai/web-intelligence`（ai.opendata.best 钱包+OAuth 面，命名空间用 HTTP 验证，复用同一把 ed25519 密钥） |
+| 官方 Registry active+isLatest | ✅ 已有 x402 条目 / ✅ AI 条目本轮发布 | 现有条目是 x402 面（`best.opendata.x402/web-intelligence`）。本轮（2026-11-28）发布 `best.opendata.ai/web-intelligence`（ai.opendata.best 余额+OAuth 面，命名空间用 HTTP 验证，复用同一把 ed25519 密钥） |
 | 公开 GitHub 壳仓 | ✅ 已公开（2026-11-28） | github.com/kaneliu120/opendata-best-mcp（Kane 已批准提交） |
 | LICENSE（非 GPL） | ✅ 已备 | MIT（本仓） |
 | PNG 图标 | ✅ 已上线 | `https://ai.opendata.best/icon.png` 200 image/png（2026-11-28，channel-edge main 7ef7270 部署后） |
@@ -36,7 +36,7 @@
 **双条目还是单条目**：observed practice 允许同一 URL 多个条目，但我们的 x402 和 ai 是不同计费面：
 
 - 方案 A（推荐）：GitHub 目录先只推 **x402 条目**（已在 Registry，零额外动作），因为 github.com/mcp 受众偏开发者，x402 无需注册即可用，转化阻力最小；但 FAF 先例说明审核慢，内容话术仍是人工挑。
-- 方案 B：发 `best.opendata/ai` 第二条目（钱包面，server.json 已备好），GitHub 目录同时申请两个。
+- 方案 B：发 `best.opendata/ai` 第二条目（余额面，server.json 已备好），GitHub 目录同时申请两个。
 - ~~注意：`/mcp` 主端点目前需要 `odk_` key~~ **已过时：OAuth 2.1 已于 2026-11-28 上线**，一键安装后走浏览器登录授权即可，无需处理 key。`/mcp` 全方法（含 initialize/tools/list）需要登录或 API key（2026-11-28 起按 MCP 授权规范前置 401）；无账号浏览目录用免费发现入口 `/public/mcp`。
 
 ## 表单文案（评论草稿，Kane 过目后自己发）

@@ -12,7 +12,7 @@ enrichment, and lists the field mappings we propose for a native Clay integratio
 
 - An OpenData API key (`odk_...`). Create an account and a key at
   [shop.opendata.best/pages/account/ai](https://shop.opendata.best/pages/account/ai). New accounts
-  get a small trial credit.
+  can claim a US$1 free credit once on the [Balance page](https://shop.opendata.best/pages/account/balance).
 - In Clay, store the key as a secret or paste it into the header field. Never put the key in a
   table column or a shared template.
 

@@ -19,7 +19,7 @@ payment credentials; we do not store full card numbers.
 
 - **API key hashes.** Your `odk_...` keys are stored as hashes; the plaintext key is shown
   once at creation. Logs carry only a short hash of the key or account, never the key itself.
-- **Wallet and usage records.** Balance, top-up references (PayPal / USDT / USDC-Base / Wise
+- **Balance and usage records.** Balance, top-up references (PayPal / USDT / USDC-Base / Wise
   transaction references), rows delivered per job, and per-job reservation/capture amounts.
 - **Job parameters.** The extraction parameters your agent sends (site, endpoint, query
   arguments) and the resulting rows for 24 hours so they can be delivered to you; job records

@@ -2,8 +2,8 @@
 
 > **Status of this document**: the canonical published version lives at
 > [shop.opendata.best/pages/terms](https://shop.opendata.best/pages/terms) —
-> **published 2026-11-28, including the AI-channel sections** (per-row pricing, wallet
-> billing, top-ups/trial credit/refunds, accounts and keys). This file is the working
+> **published 2026-11-28, including the AI-channel sections** (per-row pricing, OpenData
+> balance billing, top-ups/trial credit/refunds, accounts and keys). This file is the working
 > copy behind those sections; where wording differs, the published page prevails.
 > The acceptable-use policy is at
 > [shop.opendata.best/pages/acceptable-use](https://shop.opendata.best/pages/acceptable-use).
@@ -19,15 +19,15 @@ and special filters must be agreed before payment; contact us for a custom reque
 one product, one listing, one job posting, one review — never a whole inventory packed into
 a single row.
 
-## Per-row pricing and wallet billing
+## Per-row pricing and balance billing
 
 `[NEW — needs publishing]`
 
-- AI channel usage is billed **per delivered row** from your prepaid account wallet. The
+- AI channel usage is billed **per delivered row** from your prepaid OpenData balance. The
   default unit price is **0.005 USD per row**; each data source shows its exact price and
   per-call row cap through the free discovery tools before you run anything.
 - When a collection starts, the estimated amount (rows × unit price) is **reserved** on your
-  wallet. The capture is a cumulative high-water mark of rows actually delivered, and the
+  OpenData balance. The capture is a cumulative high-water mark of rows actually delivered, and the
   unused part of the hold is released when the job finishes.
 - **Zero-row results, collection failures and timeouts are never charged.** Re-reading rows
   already delivered to you is free.
@@ -39,7 +39,7 @@ a single row.
 
 `[NEW — needs publishing]`
 
-- The wallet can be topped up with PayPal, USDT, USDC (Base) or Wise.
+- Your OpenData balance can be topped up with PayPal, USDT, USDC (Base) or Wise.
 - **New accounts receive a small trial credit (currently 1 USD) so the service can be
   evaluated. Trial credit is not refundable, not transferable and cannot be withdrawn; it is
   consumed before any topped-up balance.**

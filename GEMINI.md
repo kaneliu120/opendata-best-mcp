@@ -2,7 +2,7 @@
 
 The `opendata-best` MCP server returns live, structured data from public websites
 (ecommerce, travel, jobs, real estate, food delivery, events, local businesses, app stores) as
-one row per entity. Rows are billed per delivered row from the user's prepaid wallet
+one row per entity. Rows are billed per delivered row from the user's prepaid OpenData balance
 (default US$0.005 per row; zero rows, failures and timeouts are free).
 
 Workflow:
@@ -18,7 +18,7 @@ Workflow:
 
 If a call fails with 401, the user needs to sign in (Gemini CLI runs the OAuth flow for this
 server) or configure an API key from https://shop.opendata.best/pages/account/ai. Never ask the
-user to paste a key into the chat. `get_account_usage` shows the wallet balance.
+user to paste a key into the chat. `get_account_usage` shows the OpenData balance.
 
 Use it for public commercial information (products, prices, listings, jobs, businesses, events).
 Do not use it to profile private individuals, collect personal contact details, or send spam.

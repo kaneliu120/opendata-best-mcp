@@ -26,7 +26,7 @@ OpenData Best is a hosted remote MCP server. There is nothing to clone, build or
    Only the three free catalog tools are auto-approved. Leave `run_extraction` and
    `get_job_results` out of `autoApprove`: they are billed per delivered row.
 3. Save. If the client supports MCP OAuth, it shows a sign-in prompt for the server; the user signs in
-   or creates an account at shop.opendata.best in the browser. New accounts include a small trial credit.
+   or creates an account at shop.opendata.best in the browser. New accounts can claim a US$1 free credit once at https://shop.opendata.best/pages/account/balance.
 4. If the client has no OAuth support, or the server stays disconnected with a 401 error, ask the user
    to create an API key at https://shop.opendata.best/pages/account/ai and to paste it into the
    settings file themselves as a header (never ask for the key in the chat):
