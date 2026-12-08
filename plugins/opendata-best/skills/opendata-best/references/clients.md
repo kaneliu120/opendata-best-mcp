@@ -1,4 +1,4 @@
-# Connect OpenData Best to your agent
+# Connect OpenData Shop to your agent
 
 Server URL: `https://ai.opendata.best/mcp` (Streamable HTTP). Clients with MCP OAuth support only
 need the URL: the first connection opens a sign-in page at shop.opendata.best. Clients without

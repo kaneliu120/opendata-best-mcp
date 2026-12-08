@@ -1,4 +1,4 @@
-# OpenData Best
+# OpenData Shop
 
 The `opendata-best` MCP server returns live, structured data from public websites
 (ecommerce, travel, jobs, real estate, food delivery, events, local businesses, app stores) as

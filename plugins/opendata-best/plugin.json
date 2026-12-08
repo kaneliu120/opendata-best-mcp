@@ -1,10 +1,10 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "opendata-best",
-  "version": "1.0.0",
-  "description": "Live structured web data for AI agents: 180+ public sources (ecommerce, travel, jobs, real estate, food delivery, events, local businesses) through the OpenData Best remote MCP server, billed per delivered row.",
+  "version": "1.0.1",
+  "description": "Live structured web data for AI agents: 180+ public sources (ecommerce, travel, jobs, real estate, food delivery, events, local businesses) through the OpenData Shop remote MCP server, billed per delivered row.",
   "author": {
-    "name": "OpenData Best",
+    "name": "OpenData Shop",
     "email": "kane@opendata.best",
     "url": "https://shop.opendata.best"
   },
