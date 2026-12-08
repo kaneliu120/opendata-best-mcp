@@ -1,7 +1,7 @@
 # opendata-best agent plugin
 
 Portable plugin for coding agents that connects them to the
-[OpenData Best](https://ai.opendata.best) remote MCP server and teaches them how to use it.
+[OpenData Shop](https://ai.opendata.best) remote MCP server and teaches them how to use it.
 Ask your agent for live product prices, hotel rates, job postings, property listings, restaurant
 menus, event tickets or Google Maps places, and it returns structured rows from public web
 data sources (live list: https://ai.opendata.best/packs).
@@ -66,4 +66,4 @@ shows its declared cost, with a default budget of US$1 per chat (`spend_limit`).
 - Acceptable use: https://shop.opendata.best/pages/acceptable-use
 - Support: kane@opendata.best
 
-MIT licensed. The OpenData Best service itself is a commercial hosted service governed by its terms.
+MIT licensed. The OpenData Shop service itself is a commercial hosted service governed by its terms.

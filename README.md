@@ -1,4 +1,4 @@
-# OpenData Best — Real-time Web Data MCP Server
+# OpenData Shop — Real-time Web Data MCP Server
 
 [![GitHub Wiki](https://img.shields.io/badge/docs-GitHub%20Wiki-0969da)](https://github.com/kaneliu120/opendata-best-mcp/wiki) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/kaneliu120/opendata-best-mcp)
 
@@ -60,7 +60,7 @@ claude mcp add --transport http opendata-best https://ai.opendata.best/mcp \
 
 Remote MCP servers are added under **Settings → Connectors → Add custom connector**:
 
-- Name: `OpenData Best`
+- Name: `OpenData Shop`
 - Remote MCP server URL: `https://ai.opendata.best/mcp`
 
 Claude Desktop signs you in with **OAuth 2.1** automatically: the first time you use the

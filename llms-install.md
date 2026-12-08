@@ -1,8 +1,8 @@
-# Installing the OpenData Best MCP server
+# Installing the OpenData Shop MCP server
 
 Instructions for an AI agent (Cline, Roo Code, Kilo Code and similar) setting up this server for a user.
 
-OpenData Best is a hosted remote MCP server. There is nothing to clone, build or run locally.
+OpenData Shop is a hosted remote MCP server. There is nothing to clone, build or run locally.
 
 - URL: `https://ai.opendata.best/mcp`
 - Transport: Streamable HTTP

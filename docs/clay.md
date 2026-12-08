@@ -1,11 +1,11 @@
-# Using OpenData Best in Clay
+# Using OpenData Shop in Clay
 
-OpenData Best returns live public web data as structured rows: job postings, local businesses,
+OpenData Shop returns live public web data as structured rows: job postings, local businesses,
 marketplace sellers and B2B company directories (live list: https://ai.opendata.best/packs). Each call collects fresh data
 on demand and bills **$0.005 per delivered row**. Calls that return zero rows, fail upstream or time
 out are not charged.
 
-This page shows how to call OpenData Best from a Clay table today with Clay's **HTTP API**
+This page shows how to call OpenData Shop from a Clay table today with Clay's **HTTP API**
 enrichment, and lists the field mappings we propose for a native Clay integration.
 
 ## 1. What you need
