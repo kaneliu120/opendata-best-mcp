@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "best.opendata.ai/web-intelligence",
   "title": "OpenData Shop Web Intelligence",
-  "description": "180+ real-time web data sources for AI agents, billed per row. Free no-login trial at /public/mcp.",
-  "version": "1.0.2",
+  "description": "170+ real-time web data sources for AI agents, billed per row. Free no-login trial at /public/mcp.",
+  "version": "1.0.3",
   "websiteUrl": "https://ai.opendata.best",
   "repository": {
     "url": "https://github.com/kaneliu120/opendata-best-mcp",
