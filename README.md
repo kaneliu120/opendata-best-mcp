@@ -165,9 +165,15 @@ Beyond `/mcp`, the same service exposes concrete per-endpoint tools (e.g. `amazo
 | `POST /s/{site}/mcp` | Concrete tools of a single source, e.g. `/s/google-maps-scraper/mcp` |
 | `POST /public/mcp` | The 5 generic tools, restricted to public-compliance sources — **free, no account needed** (catalog evaluation entry) |
 
-A separate pay-per-call surface without accounts exists for crypto-native agent ecosystems;
-see `listings/circle-agent-marketplace.md` and `listings/coinbase-bazaar.md`. It is not part of
-the assistant-facing server described above.
+### No account: pay per call
+
+Agents that pay from their own wallet can skip the account: `https://ai.opendata.best/x402/mcp`
+serves the same sources, and each paid call is quoted per row and paid on the spot (x402).
+It lists five entry tools; every endpoint as its own tool is at
+`https://ai.opendata.best/x402/mcp/full`. How to pay, with Python and TypeScript examples:
+[opendata-best-web-data-mcp](https://github.com/kaneliu120/opendata-best-web-data-mcp#how-to-pay).
+It is not part of the account-based server described above; see also
+`listings/circle-agent-marketplace.md` and `listings/coinbase-bazaar.md`.
 
 ## Data coverage
 
