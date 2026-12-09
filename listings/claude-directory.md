@@ -14,6 +14,7 @@
 - ✅ 只用 `https://ai.opendata.best/mcp`（余额 API key/OAuth 面）
 - ✅ serverInfo `opendata-best` 的工具描述本身不含 x402 字眼（已核实线上 tools/list 干净）
 - ⚠️ 注意 `search_sources`/`describe_source` 返回的目录数据里带「row pricing in USD micro-units」字样——是美元计价不是加密，合规；但描述里不要出现 "USDC"
+- 说明：以上只管提交给 Claude 目录的表单和描述文字。本仓库 README 可以写 x402 入口（`https://ai.opendata.best/x402/mcp`），这是 Kane 2026-12-09 的决定；提交表单里仍不写。
 - 金融交易 human-in-the-loop 要求：我们是数据读取服务，按行微支付属于 usage-based pricing，在话术里强调 "usage-based pricing for data access"，不碰 "financial transactions"
 
 ## 提交入口

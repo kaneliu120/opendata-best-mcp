@@ -168,7 +168,7 @@ Beyond `/mcp`, the same service exposes concrete per-endpoint tools (e.g. `amazo
 ### No account: pay per call
 
 Agents that pay from their own wallet can skip the account: `https://ai.opendata.best/x402/mcp`
-serves the same sources, and each paid call is quoted per row and paid on the spot (x402).
+serves the same 170+ sources, and each paid call is quoted per row and paid on the spot (x402).
 It lists five entry tools; every endpoint as its own tool is at
 `https://ai.opendata.best/x402/mcp/full`. How to pay, with Python and TypeScript examples:
 [opendata-best-web-data-mcp](https://github.com/kaneliu120/opendata-best-web-data-mcp#how-to-pay).

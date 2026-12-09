@@ -78,6 +78,6 @@
 ## 红线自查（每份材料提交前过一遍）
 
 - [ ] 无 bet365/facebook/linkedin/tiktok-ads/tiktok-shop/youtube-research-scraper/youtube-shorts-scraper/google-ads-transparency-vn
-- [ ] Claude/ChatGPT/Google/微软材料无 x402/USDC/crypto 字眼
+- [ ] Claude/ChatGPT/Google/微软材料无 x402/USDC/crypto 字眼（只管提交给这些平台的表单和描述文字；仓库 README 写 x402 入口是允许的，Kane 2026-12-09 决定）
 - [ ] 无 mcp.opendata.best（Kane 私人 Portal），一律 ai.opendata.best
 - [ ] 无内部主机名（ns515786、100.96.x.x）、无密钥、无控制面细节
