@@ -48,6 +48,22 @@ or another MCP client) to `ai.opendata.best`:
 - We do not use your job parameters or results to train models, and we do not sell your
   briefs or usage patterns for advertising.
 
+## Stored results shared across customers
+
+Published 2026-12-13.
+
+To answer repeated requests quickly and, when you pay us directly, at a lower price, we keep
+the rows collected from public pages, together with the request parameters that produced
+them and the time they were collected. These stored results are shared across customers.
+They do not include who asked, your account, your API key or your payment details.
+Parameters that identify you or a session, such as cookies, are removed before anything is
+stored. We do not keep or reuse results of requests that carry your own login, such as a
+session cookie you pass to us.
+
+Stored rows can contain personal data that others published, such as business contact
+details or public reviews. The section on data collected from web sources applies to them
+too.
+
 ## Use and retention
 
 We use this information to fulfil orders, provide downloads and support, process refunds,
@@ -63,6 +79,9 @@ may need to be retained.
 - Billing ledger entries (rows delivered, amounts captured) are retained as long as required
   for accounting and dispute resolution.
 - Server logs carry hashed account identifiers only and rotate within weeks.
+- Stored results are kept long term as a reference for repeated requests. They are only used
+  to answer requests within the maximum age described in the terms, which is at most 7 days;
+  older rows are never served. Backup copies are kept for up to 30 days.
 
 ## Analytics
 

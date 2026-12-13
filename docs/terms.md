@@ -35,6 +35,30 @@ a single row.
 - Safety limits: at most 3 concurrent jobs and at most 2,000 delivered+reserved rows per
   rolling 24 hours per account across all sources (contact support to raise them).
 
+## Rows answered from recent results
+
+Published 2026-12-13.
+
+- If someone already collected the same request recently, we can answer from that stored
+  result instead of collecting it again. These rows come from the same public pages. Each
+  response says so: the `X-Cache` header is `HIT`, and the response shows `fetchedAt`, the
+  time the rows were collected, and `ageSec`, their age in seconds.
+- Stored results are used only within a maximum age for each kind of data. Odds and ticket
+  availability are never answered from stored results. Prices and menus are used for up to
+  6 hours, search results for up to 1 hour, listings, contacts and results for up to 24
+  hours, and profiles and reviews for up to 7 days. You can ask for a shorter age with
+  `maxAgeSec`, or for fresh collection only with `freshness: "live"`.
+- When you pay us directly (x402, MPP, your balance or our own API), rows answered from
+  stored results cost 30% of the live row price, and at least one twentieth of a US cent
+  (0.0005 USD) per row. They are never more than the live price. On third-party
+  marketplaces, such as RapidAPI, API.market and APIHub, they are billed at the normal row
+  price. When you pay a fixed amount in advance (x402, MPP or a balance hold), the quote
+  already says whether the stored or the live price applies. If the stored result is no
+  longer available when your job runs, we collect it live and still charge only the quoted
+  amount.
+- Stored rows count toward the same daily row limit as live rows. Zero-row results remain
+  free.
+
 ## Top-ups, trial credit and refunds
 
 `[NEW — needs publishing]`
@@ -75,6 +99,10 @@ through any tool call on the AI channel** `[NEW — needs publishing, adapted]`.
 API keys; keys used through resold or shared accounts may be suspended. Rate and concurrency
 limits protect the collection fleet; do not attempt to circumvent them by creating multiple
 accounts.
+
+Stored results are shared: a request you make can be answered from rows collected for
+another customer, and rows collected for you can answer later requests from others. Your
+identity, account and request history are never part of a stored result.
 
 ## Corrections and refunds
 
