@@ -1,4 +1,4 @@
-# OpenData Best — Privacy Policy (working copy for the AI channel)
+# OpenData Shop — Privacy Policy (working copy for the AI channel)
 
 > **Status of this document**: the canonical published version lives at
 > [shop.opendata.best/pages/privacy](https://shop.opendata.best/pages/privacy) —
@@ -6,7 +6,7 @@
 > full translations follow the shop's translation pipeline). This file is the working
 > copy behind those sections; where wording differs, the published page prevails.
 
-Service name: OpenData Best MCP / AI data channel (`ai.opendata.best`).
+Service name: OpenData Shop MCP / AI data channel (`ai.opendata.best`).
 Store name: OpenData Shop. Service and privacy enquiries: **kane@opendata.best**.
 
 ## Information we collect

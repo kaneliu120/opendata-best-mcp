@@ -1,4 +1,4 @@
-# OpenData Best — Terms of Service (working copy for the AI channel)
+# OpenData Shop — Terms of Service (working copy for the AI channel)
 
 > **Status of this document**: the canonical published version lives at
 > [shop.opendata.best/pages/terms](https://shop.opendata.best/pages/terms) —

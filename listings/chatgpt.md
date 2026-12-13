@@ -36,11 +36,11 @@ https://developers.openai.com （app submission；需 verified 组织）
 
 措辞原则：强调「合规数据采集服务」「公开数据」「用量计费」，避免 scraping/connector/credits/crypto 字眼。
 
-- **Name**: OpenData Best — Live Web Data
+- **Name**: OpenData Shop — Live Web Data
 - **Short description**:
   > Live, structured data from 100+ public web sources — prices, listings, jobs, real estate — collected on demand, metered per row.
 - **Instructions/描述要点**:
-  > OpenData Best provides access to publicly available data collected in compliance with applicable laws, robots.txt directives and website terms of service. It does not bypass access controls, CAPTCHAs or authentication. Each row is one entity. Empty results are never charged.
+  > OpenData Shop provides access to publicly available data collected in compliance with applicable laws, robots.txt directives and website terms of service. It does not bypass access controls, CAPTCHAs or authentication. Each row is one entity. Empty results are never charged.
 - **Example prompts**: 同 Claude 三条
 - **测试账号说明（给审核员）**:
   > Reviewer access: sign in with OAuth (or use the provided review API key). The review account carries a small prepaid balance sufficient for evaluation; each extraction call meters delivered rows at $0.005. Suggested test: ask for available real-estate sources, then extract 3 rows from one of them.

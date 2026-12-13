@@ -35,7 +35,7 @@ curl -s -o /dev/null -w '%{http_code}' -X POST https://x402.opendata.best/x402/s
   - 若表单只要一个 URL：填 `https://x402.opendata.best` 并在描述里给 openapi URL 和 `/.well-known/x402`
 - **Payout wallet address**: `0x5aDEcdcD11abD13Ab021B611C67929816C398d04`（Base）
 - **Short description**（草稿）:
-  > Real-time structured web data APIs: 99 public sources / 172 endpoints (ecommerce, travel, jobs, real estate, food delivery, events ticketing) payable per delivered row in USDC on Base via x402 v2 (upto Permit2 + exact EIP-3009). One row = one entity; zero rows, failures and timeouts are never charged. MCP tools also available at POST /x402/mcp (200 tools). OpenAPI: https://x402.opendata.best/openapi.json
+  > Real-time structured web data APIs: 240+ public sources / 475+ endpoints (ecommerce, travel, jobs, real estate, food delivery, events ticketing) payable per delivered row in USDC on Base via x402 v2 (upto Permit2 + exact EIP-3009). One row = one entity; zero rows, failures and timeouts are never charged. MCP tools also available at POST /x402/mcp (200 tools). OpenAPI: https://x402.opendata.best/openapi.json
 - **Category**（若有）: Data / Web intelligence / AI tooling
 - **Network**（若有）: Base（主网 eip155:8453 ✅ 2026-11-28 已核实）
 

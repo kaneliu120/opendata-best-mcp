@@ -21,7 +21,7 @@
 
 ## 表单文案草稿
 
-- **Name**: OpenData Best Web Data
+- **Name**: OpenData Shop Web Data
 - **Description**:
   > Real-time structured web data from public web sources for Gemini-powered agents: ecommerce prices and listings, travel rates, job postings, real-estate listings, food delivery, events and business directories. Metered per delivered row; empty results are never charged.
 - **Example prompts**（3+）:
