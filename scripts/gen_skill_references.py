@@ -4,6 +4,7 @@ from the live public catalog (no account needed).
 
     python3 scripts/gen_skill_references.py
 """
+import datetime
 import json
 import pathlib
 import sys
@@ -14,7 +15,8 @@ OUT = pathlib.Path(__file__).resolve().parent.parent / (
     "plugins/opendata-best/skills/opendata-best/references/sources.md"
 )
 
-# Display groups (11) built from the server's vertical packs.
+# Display groups built from the server's verticals. A vertical not listed here
+# goes under "Other" instead of stopping the run.
 GROUPS = [
     ("Ecommerce and marketplaces", ["ecommerce"]),
     ("Travel and stays", ["travel"]),
@@ -27,7 +29,28 @@ GROUPS = [
     ("Movies and entertainment", ["movies", "entertainment"]),
     ("Finance and prediction markets", ["finance"]),
     ("AI, developer and tools", ["ai-ml", "tools"]),
+    ("Sports data", ["sports"]),
+    ("Cars and vehicles", ["transportation"]),
+    ("Video and music", ["video-images", "music"]),
 ]
+
+# Catalog categories seen on 2026-12-15. An empty search returns only the first
+# 50 sources by name, so walk every known category as well as the ones found.
+CATEGORIES = [
+    "eCommerce", "Data", "Sports", "Business", "Transportation", "Travel", "Food",
+    "Events", "Jobs", "Social", "Finance", "Video, Images", "News, Media",
+    "Artificial Intelligence/Machine Learning", "Tools", "Entertainment", "Music",
+    "Mapping", "Movies",
+]
+
+
+def vertical_of(category):
+    """Map a catalog category such as 'Video, Images' to a vertical slug."""
+    if not category:
+        return "other"
+    if category.startswith("Artificial Intelligence"):
+        return "ai-ml"
+    return category.lower().replace(", ", "-").replace("/", "-").replace(" ", "-")
 
 
 def get(path):
@@ -64,14 +87,12 @@ def main():
     packs = get("/packs")["packs"]
     wanted = {s: p["vertical"] for p in packs for s in p["sites"]}
     known = {v for _, vs in GROUPS for v in vs}
-    unknown = sorted({p["vertical"] for p in packs} - known)
-    if unknown:
-        sys.exit(f"verticals without a display group: {unknown}")
 
     info = {}
     for m in search(""):
         info[m["site"]] = m
-    for cat in sorted({m.get("category") for m in info.values() if m.get("category")}):
+    seen = {m.get("category") for m in info.values() if m.get("category")}
+    for cat in sorted(seen | set(CATEGORIES)):
         for m in search("", cat):
             info[m["site"]] = m
     for slug in sorted(set(wanted) - set(info)):
@@ -81,17 +102,23 @@ def main():
     missing = sorted(set(wanted) - set(info))
     if missing:
         sys.exit(f"no catalog entry for: {missing}")
+    # The catalog is the source of truth: include sources that no pack lists.
+    for s, m in info.items():
+        wanted.setdefault(s, m.get("vertical") or vertical_of(m.get("category")))
+    other = sorted({v for v in wanted.values() if v not in known})
+    groups = GROUPS + ([("Other", other)] if other else [])
+    today = datetime.date.today().isoformat()
 
     lines = [
         "# Sources by vertical",
         "",
-        f"{len(wanted)} sources are available through `https://ai.opendata.best/mcp`. Use the slug in",
-        "`describe_source` and `run_extraction`. Prices are per delivered row; `max rows` is the most",
-        "one call returns (page further with `get_job_results`). This list is generated from the live",
-        "catalog; `search_sources` with an empty query always has the current list.",
+        f"Snapshot of {len(wanted)} sources available through `https://ai.opendata.best/mcp`, generated",
+        f"from the live catalog on {today}. The catalog changes; `search_sources` with a site or",
+        "category word is the current source of truth. Use the slug in `describe_source` and",
+        "`run_extraction`. Prices are per delivered row; `max rows` is the most one job returns.",
         "",
     ]
-    for title, verticals in GROUPS:
+    for title, verticals in groups:
         sites = sorted((s for s, v in wanted.items() if v in verticals), key=lambda s: info[s]["title"].lower())
         if not sites:
             continue
